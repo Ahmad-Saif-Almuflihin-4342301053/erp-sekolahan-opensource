@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>OpenSchool ERP — Pengajar (Mobile-First)</title>
+  <title>OpenSchool ERP — MAN 4 Jombang</title>
+  <link rel="icon" href="assets/logo-man4-jombang.webp" type="image/webp" />
   <meta name="description" content="ERP &amp; KPI Pengajar Open-Source (Mobile-First, 0-Token) dengan Kartu Kinerja, Pentagon 5 Indikator SAW, Absensi Cepat, dan Alur Catat Layar Penuh." />
   <meta name="theme-color" content="#163300" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -27,9 +28,9 @@
     <div class="space-y-6">
       <!-- Brand / School -->
       <div class="flex items-center gap-2.5 px-1">
-        <div class="w-8 h-8 rounded-xl bg-[#163300] text-[#9FE870] font-extrabold text-sm flex items-center justify-center">OS</div>
+        <img src="assets/logo-man4-jombang.webp" alt="Logo MAN 4 Jombang" width="34" height="34" class="w-8 h-8 object-contain shrink-0" />
         <div class="min-w-0">
-          <div id="sidebarSchoolName" class="text-[14px] font-extrabold text-[#0E0F0C] truncate">MAN Tahfidz</div>
+          <div id="sidebarSchoolName" class="text-[14px] font-extrabold text-[#0E0F0C] truncate">MAN 4 Jombang</div>
           <div class="text-[11px] text-[#6A6C6A]">OpenSchool ERP</div>
         </div>
       </div>
@@ -102,7 +103,10 @@
         <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="40" height="40" class="w-full h-full rounded-full object-cover" />
         <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#9FE870] border-2 border-white"></span>
       </button>
-      <span id="headerSchoolBadge" class="text-[12px] font-semibold text-[#6A6C6A] truncate max-w-[200px]">MAN Tahfidz</span>
+      <div class="flex items-center gap-2">
+        <img src="assets/logo-man4-jombang.webp" alt="Logo MAN 4 Jombang" width="24" height="24" class="w-6 h-6 object-contain shrink-0" />
+        <span id="headerSchoolBadge" class="text-[12px] font-bold text-[#163300] truncate max-w-[180px]">MAN 4 Jombang</span>
+      </div>
     </header>
 
     <!-- SCROLLABLE MAIN AREA -->
@@ -434,7 +438,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'openschool_erp_teacher_v2';
+    const STORAGE_KEY = 'openschool_erp_teacher_v3';
     const STUDENTS = [
       { id: 1, name: 'Ahmad Fauzan',    kelas: 'XI-A', binaan: true,  juz: 'Juz 6 · Hal 14', status: 'On-track', nilai: 88 },
       { id: 2, name: 'M. Zaki Pratama', kelas: 'XI-A', binaan: true,  juz: 'Juz 4 · Murojaah', status: 'Perlu cek', nilai: 76 },
@@ -473,7 +477,7 @@
 
     const DEFAULT_STATE = {
       teacherMode: 'wali', // 'wali' | 'reguler'
-      schoolName: 'MAN Tahfidz',
+      schoolName: 'MAN 4 Jombang',
       selectedDay: 'Sen',
       santriFilter: 'binaan',
       detailsOpen: false,
@@ -903,7 +907,7 @@
     function closeCatat() { hideModal('catatStep1'); hideModal('catatStep2'); }
     function openProfile() { showModal('profileDrawer'); }
     function closeProfile() { hideModal('profileDrawer'); }
-    function updateSchoolName(v) { state.schoolName = v.trim() || 'MAN Tahfidz'; renderAll(); }
+    function updateSchoolName(v) { state.schoolName = v.trim() || 'MAN 4 Jombang'; renderAll(); }
     function resetDemo() { localStorage.removeItem(STORAGE_KEY); state = JSON.parse(JSON.stringify(DEFAULT_STATE)); switchTab('beranda'); renderAll(); showToast('Data demo dikembalikan ke awal'); }
 
     let tt;
