@@ -20,24 +20,83 @@
     input[type="number"] { -moz-appearance: textfield; }
   </style>
 </head>
-<body class="bg-[#F2F4F1] text-[#0E0F0C] antialiased min-h-dvh flex flex-col items-center sm:py-5">
+<body class="bg-white lg:bg-[#F6F7F5] text-[#0E0F0C] antialiased min-h-dvh flex flex-col lg:flex-row">
 
-  <!-- Teacher Mode Switcher (Wali Kelas/Musyrif vs Pengajar Reguler) -->
-  <div class="w-full max-w-[430px] px-3 pt-2 pb-2 sm:pb-3 flex items-center justify-between gap-2 text-[11px]">
-    <div class="inline-flex items-center bg-white border border-[#E2E6E0] rounded-full p-0.5 shadow-xs">
+  <!-- DESKTOP LEFT SIDEBAR (hidden on mobile, fixed on lg+) -->
+  <aside class="hidden lg:flex lg:w-[250px] lg:shrink-0 lg:sticky lg:top-0 lg:h-dvh bg-white border-r border-[#EAECE9] flex-col justify-between p-5">
+    <div class="space-y-6">
+      <!-- Brand / School -->
+      <div class="flex items-center gap-2.5 px-1">
+        <div class="w-8 h-8 rounded-xl bg-[#163300] text-[#9FE870] font-extrabold text-sm flex items-center justify-center">OS</div>
+        <div class="min-w-0">
+          <div id="sidebarSchoolName" class="text-[14px] font-extrabold text-[#0E0F0C] truncate">MAN Tahfidz</div>
+          <div class="text-[11px] text-[#6A6C6A]">OpenSchool ERP</div>
+        </div>
+      </div>
+
+      <!-- Primary Sidebar CTA (Wise Web style) -->
+      <button onclick="openCatatStep1()"
+        class="w-full py-2.5 px-4 rounded-full bg-[#9FE870] hover:bg-[#8FE05E] text-[#163300] font-bold text-[14px] flex items-center justify-center gap-2 transition cursor-pointer">
+        <span>+ Catat Aktivitas</span>
+      </button>
+
+      <!-- 4 Main Nav Links -->
+      <nav class="space-y-1">
+        <button onclick="switchTab('beranda')" id="snav-beranda" class="w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-bold bg-[#EAF4E2] text-[#163300] transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button onclick="switchTab('jadwal')" id="snav-jadwal" class="w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-medium text-[#454745] hover:bg-[#F5F7F4] transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>Jadwal</span>
+        </button>
+        <button onclick="switchTab('santri')" id="snav-santri" class="w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-medium text-[#454745] hover:bg-[#F5F7F4] transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Santri</span>
+        </button>
+        <button onclick="switchTab('tugas')" id="snav-tugas" class="w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-medium text-[#454745] hover:bg-[#F5F7F4] transition cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+          <span>Tugas &amp; RDM</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Sidebar Footer: Mode Switcher + Profile -->
+    <div class="space-y-3 pt-4 border-t border-[#ECEEEB]">
+      <div class="grid grid-cols-2 bg-[#F2F4F2] p-0.5 rounded-full text-[11px]">
+        <button onclick="switchTeacherMode('wali')" id="dmodeBtn-wali" class="py-1.5 rounded-full bg-[#163300] text-white font-semibold cursor-pointer">Wali/Musyrif</button>
+        <button onclick="switchTeacherMode('reguler')" id="dmodeBtn-reguler" class="py-1.5 rounded-full text-[#454745] font-medium cursor-pointer">Reguler</button>
+      </div>
+      <button onclick="openProfile()" class="w-full p-2 rounded-2xl hover:bg-[#F5F7F4] flex items-center gap-2.5 text-left transition cursor-pointer">
+        <div class="w-9 h-9 rounded-full bg-[#E8F5DC] text-[#163300] font-bold text-xs flex items-center justify-center shrink-0">AH</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[12px] font-bold text-[#0E0F0C] truncate">Ust. Ahmad Hidayat</div>
+          <div class="text-[10px] text-[#6A6C6A] truncate">Pengaturan &amp; Profil</div>
+        </div>
+        <span class="text-[#6A6C6A] text-sm">›</span>
+      </button>
+      <button onclick="resetDemo()" class="w-full text-center text-[11px] text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
+        Reset Data Demo
+      </button>
+    </div>
+  </aside>
+
+  <!-- MOBILE TOP SWITCHER BAR (hidden on desktop lg+) -->
+  <div class="lg:hidden w-full max-w-[480px] mx-auto px-4 pt-2.5 pb-1 flex items-center justify-between gap-2 text-[11px] bg-white">
+    <div class="inline-flex items-center bg-[#F2F4F2] rounded-full p-0.5">
       <button onclick="switchTeacherMode('wali')" id="modeBtn-wali" class="px-3 py-1 rounded-full bg-[#163300] text-white font-semibold transition cursor-pointer">Wali &amp; Musyrif</button>
       <button onclick="switchTeacherMode('reguler')" id="modeBtn-reguler" class="px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer">Pengajar Reguler</button>
     </div>
-    <button onclick="resetDemo()" class="px-2.5 py-1 rounded-full bg-white border border-[#E2E6E0] text-[#454745] hover:text-[#163300] font-medium cursor-pointer">
-      Reset Demo
+    <button onclick="resetDemo()" class="px-2.5 py-1 rounded-full border border-[#E2E6E0] text-[#454745] font-medium cursor-pointer">
+      Reset
     </button>
   </div>
 
-  <!-- MAIN MOBILE-FIRST APP CONTAINER -->
-  <div class="relative w-full max-w-[430px] flex-1 sm:flex-none sm:h-[812px] bg-white sm:rounded-[36px] sm:shadow-2xl sm:border sm:border-[#DDE2DA] overflow-hidden flex flex-col">
+  <!-- MAIN RESPONSIVE APP SHELL -->
+  <div class="relative flex-1 w-full max-w-[480px] lg:max-w-none mx-auto bg-white lg:bg-transparent flex flex-col min-h-0">
 
-    <!-- Clean Header (Rapor button removed!) -->
-    <header class="flex items-center justify-between px-5 pt-4 pb-2 bg-white shrink-0">
+    <!-- Mobile Header (hidden on desktop lg+ because sidebar handles profile & school) -->
+    <header class="lg:hidden flex items-center justify-between px-5 pt-3 pb-2 bg-white shrink-0">
       <button onclick="openProfile()" title="Menu profil & pengaturan"
         class="relative w-10 h-10 rounded-full bg-[#E8F5DC] border border-[#163300]/10 flex items-center justify-center font-bold text-sm text-[#163300] hover:scale-105 transition cursor-pointer">
         AH
@@ -47,7 +106,8 @@
     </header>
 
     <!-- SCROLLABLE MAIN AREA -->
-    <main id="mainScroll" class="flex-1 overflow-y-auto app-scroll px-5 pb-6 bg-white">
+    <main id="mainScroll" class="flex-1 overflow-y-auto app-scroll px-5 lg:px-10 pt-1 lg:pt-8 pb-24 lg:pb-10">
+      <div class="lg:max-w-[980px] lg:mx-auto">
 
       <!-- ============ TAB 1: BERANDA ============ -->
       <section id="view-beranda" class="space-y-4">
@@ -73,76 +133,47 @@
           </button>
         </div>
 
-        <!-- HERO 1: KARTU KINERJA -->
-        <div id="heroBanner" class="relative overflow-hidden rounded-[22px] p-4 text-white transition-all duration-300"
-          style="background: linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%);">
-          <svg class="absolute -right-7 -bottom-7 w-36 h-36 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#9FE870" stroke-width="2">
-            <rect x="18" y="18" width="64" height="64" rx="4"/>
-            <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/>
-            <circle cx="50" cy="50" r="22"/>
-          </svg>
-          <div class="relative flex items-center justify-between gap-3">
-            <div class="min-w-0">
-              <div class="text-[12px] font-medium text-white/80 truncate">Ust. Ahmad Hidayat, M.Pd</div>
-              <div id="heroRoleSub" class="text-[12px] font-semibold text-[#9FE870] mt-0.5 truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
-              <div class="flex items-baseline gap-4 mt-3">
-                <div>
-                  <div id="heroScoreVal" class="text-[24px] font-extrabold leading-none tabular-nums">88,3</div>
-                  <div class="text-[10px] text-white/70 mt-1">Skor KPI</div>
+        <!-- HERO GRID (1 col mobile -> 12 col desktop) -->
+        <div class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+          <div class="space-y-4 lg:col-span-7">
+            <!-- HERO 1: KARTU KINERJA -->
+            <div id="heroBanner" class="relative overflow-hidden rounded-[22px] p-4 lg:p-5 text-white transition-all duration-300"
+              style="background: linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%);">
+              <svg class="absolute -right-7 -bottom-7 w-36 h-36 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#9FE870" stroke-width="2">
+                <rect x="18" y="18" width="64" height="64" rx="4"/>
+                <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/>
+                <circle cx="50" cy="50" r="22"/>
+              </svg>
+              <div class="relative flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[12px] font-medium text-white/80 truncate">Ust. Ahmad Hidayat, M.Pd</div>
+                  <div id="heroRoleSub" class="text-[12px] font-semibold text-[#9FE870] mt-0.5 truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
+                  <div class="flex items-baseline gap-4 mt-3">
+                    <div>
+                      <div id="heroScoreVal" class="text-[24px] lg:text-[28px] font-extrabold leading-none tabular-nums">88,3</div>
+                      <div class="text-[10px] text-white/70 mt-1">Skor KPI</div>
+                    </div>
+                    <div class="h-7 w-[1px] bg-white/15"></div>
+                    <div>
+                      <div id="heroSesiVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">34</div>
+                      <div class="text-[10px] text-white/70 mt-1">Sesi</div>
+                    </div>
+                    <div class="h-7 w-[1px] bg-white/15"></div>
+                    <div>
+                      <div id="heroAttendVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">94%</div>
+                      <div class="text-[10px] text-white/70 mt-1">Hadir</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="h-7 w-[1px] bg-white/15"></div>
-                <div>
-                  <div id="heroSesiVal" class="text-[17px] font-bold leading-none tabular-nums">34</div>
-                  <div class="text-[10px] text-white/70 mt-1">Sesi</div>
-                </div>
-                <div class="h-7 w-[1px] bg-white/15"></div>
-                <div>
-                  <div id="heroAttendVal" class="text-[17px] font-bold leading-none tabular-nums">94%</div>
-                  <div class="text-[10px] text-white/70 mt-1">Hadir</div>
+                <div class="flex flex-col items-center shrink-0">
+                  <div id="heroEmblemSvg" class="w-13 h-13 flex items-center justify-center"></div>
+                  <span id="heroGradeLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#9FE870] mt-1">Grade A · Unggul</span>
                 </div>
               </div>
             </div>
-            <div class="flex flex-col items-center shrink-0">
-              <div id="heroEmblemSvg" class="w-13 h-13 flex items-center justify-center"></div>
-              <span id="heroGradeLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#9FE870] mt-1">Grade A · Unggul</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- HERO 2: PENTAGON + REVEAL/HIDE -->
-        <div class="rounded-[22px] bg-[#F8FAF7] border border-[#E7ECE4] p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-[14px] font-bold text-[#0E0F0C]">Profil 5 Indikator KPI</div>
-              <div id="pentagonInsight" class="text-[11px] text-[#6A6C6A]">Kuat di RPP &amp; Hadir · Tingkatkan Tahfidz</div>
-            </div>
-            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E3E6E2] text-[#454745]">SAW 100%</span>
-          </div>
-
-          <div class="flex justify-center py-0.5">
-            <svg viewBox="0 0 280 205" class="w-[262px] h-[196px] overflow-visible">
-              <g id="pentagonGrid" fill="none" stroke="#E2E7DF" stroke-width="1"></g>
-              <g id="pentagonSpokes" stroke="#E9EDE7" stroke-width="1"></g>
-              <polygon id="pentagonPoly" points="" fill="#9FE870" fill-opacity="0.35" stroke="#163300" stroke-width="2.2" stroke-linejoin="round"/>
-              <g id="pentagonDots"></g>
-              <g id="pentagonLabels"></g>
-            </svg>
-          </div>
-
-          <div class="rounded-[12px] bg-white border border-[#E6ECE2] px-3 py-2 text-[11px] text-[#163300] flex items-center gap-2">
-            <span class="font-bold shrink-0">★</span>
-            <span id="triviaText">Bulan ini Anda sudah mengisi 28 jurnal kelas &amp; 16 sesi tahfidz.</span>
-          </div>
-
-          <button onclick="toggleRevealDetails()" id="revealBtn"
-            class="w-full pt-2 pb-1 flex items-center justify-center gap-1.5 text-[12px] font-bold text-[#163300] hover:opacity-75 transition cursor-pointer">
-            <span id="revealBtnText">Lihat rincian statistik</span>
-            <svg id="revealChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-        </div>
-
-        <!-- COLLAPSIBLE DETAILS SECTION -->
-        <div id="detailsSection" class="hidden space-y-3.5 pt-1">
+            <!-- COLLAPSIBLE DETAILS SECTION (hidden by default on mobile, cleanly visible on desktop lg:block!) -->
+            <div id="detailsSection" class="hidden lg:block space-y-3.5 pt-1">
           <div class="grid grid-cols-3 bg-[#F2F4F2] p-1 rounded-full text-[12px] font-semibold">
             <button onclick="switchDetailTab('metrics')" id="dtab-metrics" class="py-1.5 rounded-full bg-white text-[#163300] shadow-xs cursor-pointer">Statistik</button>
             <button onclick="switchDetailTab('trend')" id="dtab-trend" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Tren Grade</button>
@@ -199,9 +230,45 @@
             </div>
           </div>
 
-          <button onclick="toggleRevealDetails()" class="w-full py-2 text-[12px] font-semibold text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
+          <button onclick="toggleRevealDetails()" class="lg:hidden w-full py-2 text-[12px] font-semibold text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
             Sembunyikan rincian ⌃
           </button>
+        </div>
+          </div>
+
+          <!-- RIGHT COLUMN ON DESKTOP (5 cols): PENTAGON CARD -->
+          <div class="lg:col-span-5 space-y-4 order-first lg:order-last">
+            <div class="rounded-[22px] bg-[#F8FAF7] lg:bg-white border border-[#E7ECE4] p-4 lg:p-5 pl-card-shadow space-y-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-[14px] font-bold text-[#0E0F0C]">Profil 5 Indikator KPI</div>
+                  <div id="pentagonInsight" class="text-[11px] text-[#6A6C6A]">Kuat di RPP &amp; Hadir · Tingkatkan Tahfidz</div>
+                </div>
+                <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white lg:bg-[#F2F4F2] border border-[#E3E6E2] text-[#454745]">SAW 100%</span>
+              </div>
+
+              <div class="flex justify-center py-1">
+                <svg viewBox="0 0 280 205" class="w-[262px] h-[196px] overflow-visible">
+                  <g id="pentagonGrid" fill="none" stroke="#E2E7DF" stroke-width="1"></g>
+                  <g id="pentagonSpokes" stroke="#E9EDE7" stroke-width="1"></g>
+                  <polygon id="pentagonPoly" points="" fill="#9FE870" fill-opacity="0.35" stroke="#163300" stroke-width="2.2" stroke-linejoin="round"/>
+                  <g id="pentagonDots"></g>
+                  <g id="pentagonLabels"></g>
+                </svg>
+              </div>
+
+              <div class="rounded-[12px] bg-white lg:bg-[#F5FAF0] border border-[#E6ECE2] px-3 py-2 text-[11px] text-[#163300] flex items-center gap-2">
+                <span class="font-bold shrink-0">★</span>
+                <span id="triviaText">Bulan ini Anda sudah mengisi 28 jurnal kelas &amp; 16 sesi tahfidz.</span>
+              </div>
+
+              <button onclick="toggleRevealDetails()" id="revealBtn"
+                class="lg:hidden w-full pt-2 pb-1 flex items-center justify-center gap-1.5 text-[12px] font-bold text-[#163300] hover:opacity-75 transition cursor-pointer">
+                <span id="revealBtnText">Lihat rincian statistik</span>
+                <svg id="revealChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -263,10 +330,11 @@
         </div>
       </section>
 
+      </div>
     </main>
 
-    <!-- 4-TAB BOTTOM NAVIGATION -->
-    <nav class="shrink-0 bg-white border-t border-[#ECEEEB] px-3 py-2 grid grid-cols-4 gap-1">
+    <!-- MOBILE 4-TAB BOTTOM NAVIGATION (hidden on desktop lg+) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white border-t border-[#ECEEEB] px-3 py-2 grid grid-cols-4 gap-1 z-20">
       <button onclick="switchTab('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 py-1 text-[#163300] cursor-pointer">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="text-[11px] font-bold">Beranda</span>
@@ -285,10 +353,9 @@
       </button>
     </nav>
 
-    <!-- ================================================================ -->
-    <!-- FULL-SCREEN CATAT STEP 1 ("APA YANG INGIN ANDA CATAT?")          -->
-    <!-- ================================================================ -->
-    <div id="catatStep1" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
+    <!-- FULL-SCREEN ON MOBILE / CENTERED MODAL ON DESKTOP -->
+    <div id="catatStep1" class="hidden fixed inset-0 z-30 bg-white lg:bg-black/40 lg:flex lg:items-center lg:justify-center lg:p-6 flex flex-col">
+      <div class="w-full h-full lg:h-auto lg:max-h-[86vh] lg:max-w-[500px] bg-white lg:rounded-[28px] lg:shadow-2xl flex flex-col overflow-hidden">
       <div class="px-5 pt-5 pb-2 shrink-0">
         <button onclick="closeCatat()" class="w-10 h-10 rounded-full bg-[#F2F4F2] hover:bg-[#E7EBE6] flex items-center justify-center text-[#0E0F0C] font-bold text-base cursor-pointer">✕</button>
       </div>
@@ -307,12 +374,11 @@
           <div id="catatTypeList" class="divide-y divide-[#F2F4F2]"></div>
         </div>
       </div>
+      </div>
     </div>
 
-    <!-- ================================================================ -->
-    <!-- FULL-SCREEN CATAT STEP 2 (REALISTIC DETAILED FORMS PER TYPE)     -->
-    <!-- ================================================================ -->
-    <div id="catatStep2" class="hidden absolute inset-0 z-40 bg-white flex flex-col">
+    <div id="catatStep2" class="hidden fixed inset-0 z-40 bg-white lg:bg-black/40 lg:flex lg:items-center lg:justify-center lg:p-6 flex flex-col">
+      <div class="w-full h-full lg:h-auto lg:max-h-[88vh] lg:max-w-[520px] bg-white lg:rounded-[28px] lg:shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-[#F2F4F2] shrink-0">
         <button onclick="backToCatatStep1()" class="w-10 h-10 rounded-full bg-[#F2F4F2] hover:bg-[#E7EBE6] flex items-center justify-center text-[#0E0F0C] font-bold cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
@@ -329,10 +395,12 @@
           Simpan Catatan
         </button>
       </div>
+      </div>
     </div>
 
     <!-- ============ PROFILE DRAWER ============ -->
-    <div id="profileDrawer" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
+    <div id="profileDrawer" class="hidden fixed inset-0 z-30 bg-white lg:bg-black/40 lg:flex lg:items-center lg:justify-center lg:p-6 flex flex-col">
+      <div class="w-full h-full lg:h-auto lg:max-h-[84vh] lg:max-w-[460px] bg-white lg:rounded-[28px] lg:shadow-2xl flex flex-col overflow-hidden">
       <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-[#ECEEEB]">
         <button onclick="closeProfile()" class="w-9 h-9 rounded-full bg-[#F2F4F2] flex items-center justify-center font-bold cursor-pointer">✕</button>
         <span class="text-[14px] font-bold">Akun &amp; Pengaturan</span>
@@ -352,11 +420,12 @@
             <div class="py-2.5 flex justify-between"><span>Asisten AI (Opsional / BYOK)</span><span class="text-[11px] text-[#6A6C6A]">0-Token</span></div>
           </div>
         </div>
-        <div class="pt-2 text-center text-[11px] text-[#6A6C6A]">OpenSchool ERP · Lisensi AGPLv3 · v1.1</div>
+        <div class="pt-2 text-center text-[11px] text-[#6A6C6A]">OpenSchool ERP · Lisensi AGPLv3 · v1.2</div>
+      </div>
       </div>
     </div>
 
-    <div id="toast" class="hidden absolute bottom-20 left-5 right-5 z-50 bg-[#163300] text-white text-[12px] font-medium px-4 py-2.5 rounded-full text-center shadow-lg"></div>
+    <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#163300] text-white text-[12px] font-medium px-5 py-2.5 rounded-full text-center shadow-lg whitespace-nowrap"></div>
   </div>
 
   <script>
@@ -572,12 +641,16 @@
       const isWali = state.teacherMode === 'wali';
 
       ['wali', 'reguler'].forEach((m) => {
-        document.getElementById('modeBtn-' + m).className = m === state.teacherMode
-          ? 'px-3 py-1 rounded-full bg-[#163300] text-white font-semibold transition cursor-pointer'
-          : 'px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer';
+        const activeCls = 'px-3 py-1 rounded-full bg-[#163300] text-white font-semibold transition cursor-pointer';
+        const idleCls = 'px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer';
+        document.getElementById('modeBtn-' + m).className = m === state.teacherMode ? activeCls : idleCls;
+        document.getElementById('dmodeBtn-' + m).className = m === state.teacherMode
+          ? 'py-1.5 rounded-full bg-[#163300] text-white font-semibold cursor-pointer'
+          : 'py-1.5 rounded-full text-[#454745] font-medium cursor-pointer';
       });
 
       document.getElementById('headerSchoolBadge').textContent = state.schoolName;
+      document.getElementById('sidebarSchoolName').textContent = state.schoolName;
       document.getElementById('schoolNameInput').value = state.schoolName;
       document.getElementById('heroRoleSub').textContent = isWali ? 'Guru Fiqih · Wali Kelas & Musyrif' : 'Guru Mapel Fiqih (Reguler)';
       document.getElementById('heroBanner').style.background = tier.banner;
@@ -790,6 +863,12 @@
         nav.classList.toggle('text-[#6A6C6A]', t !== tab);
         nav.querySelector('span').classList.toggle('font-bold', t === tab);
         nav.querySelector('span').classList.toggle('font-medium', t !== tab);
+        const snav = document.getElementById('snav-' + t);
+        if (snav) {
+          snav.className = t === tab
+            ? 'w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-bold bg-[#EAF4E2] text-[#163300] transition cursor-pointer'
+            : 'w-full px-3.5 py-2.5 rounded-xl flex items-center gap-3 text-[14px] font-medium text-[#454745] hover:bg-[#F5F7F4] transition cursor-pointer';
+        }
       });
       document.getElementById('mainScroll').scrollTop = 0;
     }
