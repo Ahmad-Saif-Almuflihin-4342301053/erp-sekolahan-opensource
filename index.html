@@ -250,8 +250,8 @@
             <div class="rounded-[22px] bg-[#F8FAF7] lg:bg-white border border-[#E7ECE4] p-4 lg:p-5 pl-card-shadow space-y-2">
               <div class="flex items-center justify-between">
                 <div>
-                  <div class="text-[14px] font-bold text-[#0E0F0C]">Profil 5 Indikator KPI</div>
-                  <div id="pentagonInsight" class="text-[11px] text-[#6A6C6A]">Kuat di RPP &amp; Hadir · Tingkatkan Tahfidz</div>
+                  <div class="text-[14px] font-bold text-[#0E0F0C]">Profil 5 Pilar KPI</div>
+                  <div id="pentagonInsight" class="text-[11px] text-[#6A6C6A]">Kuat di Disiplin · Tingkatkan Dampak Murid</div>
                 </div>
                 <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white lg:bg-[#F2F4F2] border border-[#E3E6E2] text-[#454745]">SAW 100%</span>
               </div>
@@ -313,28 +313,34 @@
 
       <!-- ============ TAB 4: TUGAS ============ -->
       <section id="view-tugas" class="hidden space-y-4">
-        <div class="pt-1"><h2 class="text-[26px] font-extrabold tracking-tight">Tugas &amp; RDM</h2></div>
+        <div class="pt-1 flex items-end justify-between">
+          <h2 class="text-[26px] font-extrabold tracking-tight">Kewajiban &amp; Tugas</h2>
+          <span class="text-[11px] font-semibold text-[#6A6C6A]">Syarat Semester</span>
+        </div>
+        <div class="rounded-2xl bg-[#F5FAF0] border border-[#DFECCF] px-3.5 py-2.5 text-[11px] text-[#163300]">
+          Kelengkapan RPP &amp; RDM adalah <strong>syarat administrasi wajib</strong> (diverifikasi Wakakur), bukan poin tambahan otomatis dari sekadar upload.
+        </div>
         <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
           <div class="py-3.5 flex justify-between items-center gap-2">
             <div>
-              <div class="text-[14px] font-bold">Input &amp; Finalisasi RDM XI-B</div>
-              <div class="text-[12px] text-[#6A6C6A]">Tenggat H-4 · Bobot KPI 20%</div>
+              <div class="text-[14px] font-bold">Input &amp; Finalisasi Nilai RDM</div>
+              <div id="tugasRdmSub" class="text-[12px] text-[#6A6C6A]">4/5 kelas final · Tenggat H-4</div>
             </div>
-            <button onclick="openCatatStep2('rdm')" class="px-3.5 py-1.5 rounded-full bg-[#9FE870] text-[#163300] text-[12px] font-bold cursor-pointer shrink-0">Isi RDM</button>
+            <button onclick="openCatatStep2('rdm')" class="px-3.5 py-1.5 rounded-full bg-[#9FE870] text-[#163300] text-[12px] font-bold cursor-pointer shrink-0">Isi Nilai</button>
           </div>
           <div class="py-3.5 flex justify-between items-center gap-2">
             <div>
-              <div class="text-[14px] font-bold">Unggah Perangkat Ajar (RPP)</div>
-              <div id="tugasRppSub" class="text-[12px] text-[#6A6C6A]">4/4 dokumen terverifikasi TU</div>
+              <div class="text-[14px] font-bold">Perangkat Ajar (RPP / ATP)</div>
+              <div id="tugasRppSub" class="text-[12px] text-[#6A6C6A]">Status: Terverifikasi Wakakur</div>
             </div>
-            <button onclick="openCatatStep2('perangkat')" class="px-3 py-1.5 rounded-full bg-[#EAF4E2] text-[#163300] text-[12px] font-semibold cursor-pointer shrink-0">Unggah</button>
+            <button onclick="openCatatStep2('perangkat')" class="px-3.5 py-1.5 rounded-full bg-[#EAF4E2] text-[#163300] text-[12px] font-semibold cursor-pointer shrink-0">Perbarui</button>
           </div>
           <div class="py-3.5 flex justify-between items-center gap-2">
             <div>
               <div class="text-[14px] font-bold">Absensi Ekstra / Kegiatan</div>
               <div class="text-[12px] text-[#6A6C6A]">Pramuka, Rohis, Shalat Berjamaah</div>
             </div>
-            <button onclick="openCatatStep2('absensi')" class="px-3 py-1.5 rounded-full bg-[#F2F4F2] text-[#163300] text-[12px] font-semibold cursor-pointer shrink-0">Absen</button>
+            <button onclick="openCatatStep2('absensi')" class="px-3.5 py-1.5 rounded-full bg-[#F2F4F2] text-[#163300] text-[12px] font-semibold cursor-pointer shrink-0">Absen</button>
           </div>
         </div>
       </section>
@@ -438,7 +444,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'openschool_erp_teacher_v3';
+    const STORAGE_KEY = 'openschool_erp_teacher_v4';
     const STUDENTS = [
       { id: 1, name: 'Ahmad Fauzan',    kelas: 'XI-A', binaan: true,  juz: 'Juz 6 · Hal 14', status: 'On-track', nilai: 88 },
       { id: 2, name: 'M. Zaki Pratama', kelas: 'XI-A', binaan: true,  juz: 'Juz 4 · Murojaah', status: 'Perlu cek', nilai: 76 },
@@ -485,12 +491,16 @@
       activeTab: 'beranda',
       activeCatatKey: 'tahfidz',
       jurnalCount: 28,
+      tahfidzSessions: 16,
+      rdmCompleted: 4,
+      rppStatus: 'Terverifikasi Wakakur',
+      ekstraSessions: 6,
       metrics: {
-        tahfidz:   { short: 'Tahfidz',  weight: 25, target: 20,  value: 16 },
-        kehadiran: { short: 'Hadir',    weight: 25, target: 100, value: 94 },
-        rdm:       { short: 'RDM',      weight: 20, target: 5,   value: 4 },
-        perangkat: { short: 'RPP',      weight: 15, target: 4,   value: 4 },
-        evaluasi:  { short: 'Evaluasi', weight: 15, target: 5,   value: 4.6 }
+        disiplin:   { short: 'Disiplin',  weight: 20, target: 100, value: 94 },
+        kualitas:   { short: 'Kualitas',  weight: 25, target: 100, value: 88 },
+        dampak:     { short: 'Dampak',    weight: 25, target: 100, value: 84 },
+        respon:     { short: 'Respon',    weight: 15, target: 5,   value: 4.6 },
+        kontribusi: { short: 'Kontribusi',weight: 15, target: 100, value: 85 }
       }
     };
 
@@ -524,7 +534,7 @@
 
     function renderPentagon(tier) {
       const cx = 140, cy = 104, R = 70;
-      const order = ['kehadiran', 'tahfidz', 'rdm', 'perangkat', 'evaluasi'];
+      const order = ['disiplin', 'kualitas', 'dampak', 'respon', 'kontribusi'];
       const angles = order.map((_, i) => (-90 + i * 72) * Math.PI / 180);
       document.getElementById('pentagonGrid').innerHTML = [1, 0.75, 0.5, 0.25].map((lv) =>
         `<polygon points="${angles.map((a) => `${(cx + R * lv * Math.cos(a)).toFixed(1)},${(cy + R * lv * Math.sin(a)).toFixed(1)}`).join(' ')}"/>`
@@ -667,27 +677,41 @@
       document.getElementById('heroGradeLabel').textContent = `Grade ${tier.letter} · ${tier.label}`;
       document.getElementById('heroGradeLabel').style.color = tier.emblemStroke;
       document.getElementById('heroScoreVal').textContent = fmt(score);
-      document.getElementById('heroSesiVal').textContent = state.jurnalCount + (isWali ? Math.round(state.metrics.tahfidz.value) : 0);
-      document.getElementById('heroAttendVal').textContent = `${Math.round(state.metrics.kehadiran.value)}%`;
+      document.getElementById('heroSesiVal').textContent = state.jurnalCount + (isWali ? state.tahfidzSessions : 0);
+      document.getElementById('heroAttendVal').textContent = `${Math.round(state.metrics.disiplin.value)}%`;
       document.getElementById('triviaText').textContent = isWali
-        ? `Bulan ini Anda mengisi ${state.jurnalCount} jurnal kelas & ${Math.round(state.metrics.tahfidz.value)} sesi tahfidz.`
-        : `Bulan ini Anda sudah mengisi ${state.jurnalCount} jurnal mengajar kelas tepat waktu.`;
+        ? `${Math.round(state.metrics.dampak.value)}% murid tuntas KKM & target juz · Supervisi kelas ${Math.round(state.metrics.kualitas.value)}/100.`
+        : `${Math.round(state.metrics.dampak.value)}% murid tuntas KKM · Skor supervisi kelas ${Math.round(state.metrics.kualitas.value)}/100.`;
+
+      const rdmEl = document.getElementById('tugasRdmSub');
+      if (rdmEl) rdmEl.textContent = `${state.rdmCompleted}/5 kelas final · ${state.rdmCompleted >= 5 ? 'Tuntas' : 'Tenggat H-4'}`;
+      const rppEl = document.getElementById('tugasRppSub');
+      if (rppEl) rppEl.textContent = `Status: ${state.rppStatus}`;
 
       document.getElementById('dview-metrics').innerHTML = `
         <div class="rounded-[18px] bg-white p-3.5 pl-card-shadow border border-[#ECEEEB]">
-          <div class="text-[12px] font-bold text-[#163300] mb-1.5">Pengajaran &amp; Kehadiran</div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[12px] font-bold text-[#163300]">5 Pilar KPI (Kualitas &amp; Dampak)</span>
+            <span class="text-[10px] text-[#6A6C6A]">Terverifikasi</span>
+          </div>
           <div class="divide-y divide-[#F0F2EF] text-[12px]">
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kehadiran Mengajar</span><span class="font-bold tabular-nums">${Math.round(state.metrics.kehadiran.value)}%</span></div>
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Jurnal Kelas Terisi</span><span class="font-bold tabular-nums">${state.jurnalCount} sesi</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Disiplin &amp; Jam Mengajar (20%)</span><span class="font-bold tabular-nums">${Math.round(state.metrics.disiplin.value)}%</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kualitas Ajar / Supervisi (25%)</span><span class="font-bold tabular-nums">${Math.round(state.metrics.kualitas.value)} / 100</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">${isWali ? 'Dampak Murid &amp; Lulus Tasmi’ (25%)' : 'Dampak &amp; Ketuntasan Murid (25%)'}</span><span class="font-bold tabular-nums">${Math.round(state.metrics.dampak.value)}%</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Respon Siswa &amp; Wali (15%)</span><span class="font-bold tabular-nums">${fmt(state.metrics.respon.value)} / 5,0</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kontribusi Ekstra &amp; SLA (15%)</span><span class="font-bold tabular-nums">${Math.round(state.metrics.kontribusi.value)} / 100</span></div>
           </div>
         </div>
         <div class="rounded-[18px] bg-white p-3.5 pl-card-shadow border border-[#ECEEEB]">
-          <div class="text-[12px] font-bold text-[#163300] mb-1.5">Tahfidz, RDM &amp; Perangkat</div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[12px] font-bold text-[#0E0F0C]">Kewajiban Administrasi Semester</span>
+            <span class="text-[10px] text-[#6A6C6A]">Syarat, bukan poin upload</span>
+          </div>
           <div class="divide-y divide-[#F0F2EF] text-[12px]">
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Sesi Tahfidz</span><span class="font-bold tabular-nums">${Math.round(state.metrics.tahfidz.value)} / 20</span></div>
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kelas RDM Final</span><span class="font-bold tabular-nums">${Math.round(state.metrics.rdm.value)} / 5</span></div>
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Perangkat Ajar &amp; EMIS</span><span class="font-bold tabular-nums">${Math.round(state.metrics.perangkat.value)} / 4</span></div>
-            <div class="py-2 flex justify-between"><span class="text-[#454745]">Survei Santri &amp; Wali</span><span class="font-bold tabular-nums">${fmt(state.metrics.evaluasi.value)} / 5,0</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Jurnal Mengajar Tercatat</span><span class="font-bold tabular-nums">${state.jurnalCount} sesi</span></div>
+            ${isWali ? `<div class="py-2 flex justify-between"><span class="text-[#454745]">Log Sesi Tahfidz</span><span class="font-bold tabular-nums">${state.tahfidzSessions} sesi</span></div>` : ''}
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Finalisasi Nilai RDM</span><span class="font-bold tabular-nums ${state.rdmCompleted >= 5 ? 'text-[#163300]' : 'text-[#9A5B00]'}">${state.rdmCompleted} / 5 kelas</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Perangkat Ajar (RPP/ATP)</span><span class="font-bold text-[#163300]">${state.rppStatus}</span></div>
           </div>
         </div>`;
 
@@ -699,13 +723,13 @@
       saveState();
     }
 
-    // ============ FULL-SCREEN CATAT (5 DETAILED FORMS) ============
+    // ============ FULL-SCREEN CATAT (OPERATIONAL LOGS, NO FAKE UPLOAD POINTS) ============
     const CATAT_MENU = [
-      { key: 'tahfidz',   badge: 'TH', bg: '#EAF4E2', fg: '#163300', name: 'Setoran Tahfidz',       desc: 'Ziyadah, murojaah, juz, halaman & kelancaran', waliOnly: true, impact: '+1 sesi = +1,25 poin KPI' },
-      { key: 'jurnal',    badge: 'JR', bg: '#E6F0FA', fg: '#0E3A66', name: 'Jurnal Mengajar Kelas', desc: 'Materi bab + absensi cepat murid di kelas',   waliOnly: false, impact: 'Update kehadiran & jurnal' },
-      { key: 'rdm',       badge: 'RD', bg: '#FDF4E7', fg: '#8A4B00', name: 'Input Nilai RDM',       desc: 'Nilai harian/PTS/PAS + finalisasi kelas',     waliOnly: false, impact: '+1 kelas = +4,00 poin KPI' },
-      { key: 'perangkat', badge: 'RP', bg: '#F2F0FA', fg: '#3E277A', name: 'Unggah Perangkat Ajar', desc: 'RPP/Modul Ajar, ATP, Promes, atau EMIS',      waliOnly: false, impact: '+1 dok = +3,75 poin KPI' },
-      { key: 'absensi',   badge: 'AB', bg: '#FDE8E8', fg: '#9B1C1C', name: 'Absensi Kegiatan / Ekstra', desc: 'Default hadir semua — tap yang S / I / A', waliOnly: false, impact: 'Rekap kehadiran santri' }
+      { key: 'tahfidz',   badge: 'TH', bg: '#EAF4E2', fg: '#163300', name: 'Setoran Tahfidz',       desc: 'Ziyadah, murojaah, juz, halaman & kelancaran', waliOnly: true,  impact: 'Log Progres Hafalan Santri' },
+      { key: 'jurnal',    badge: 'JR', bg: '#E6F0FA', fg: '#0E3A66', name: 'Jurnal Mengajar Kelas', desc: 'Materi bab + absensi cepat murid di kelas',   waliOnly: false, impact: 'Log KBM & Disiplin Jadwal' },
+      { key: 'rdm',       badge: 'RD', bg: '#FDF4E7', fg: '#8A4B00', name: 'Input Nilai RDM',       desc: 'Nilai siswa → hitung % ketuntasan KKM',       waliOnly: false, impact: 'Hitung Dampak Ketuntasan Murid' },
+      { key: 'perangkat', badge: 'RP', bg: '#F2F0FA', fg: '#3E277A', name: 'Unggah Perangkat Ajar', desc: 'Syarat administrasi (cek kualitas Wakakur)',  waliOnly: false, impact: 'Syarat Wajib · Cek Wakakur' },
+      { key: 'absensi',   badge: 'AB', bg: '#FDE8E8', fg: '#9B1C1C', name: 'Absensi Kegiatan / Ekstra', desc: 'Default hadir semua — tap yang S / I / A', waliOnly: false, impact: 'Log Pembinaan Ekstra' }
     ];
 
     function filterCatatList(q = '') {
@@ -820,9 +844,10 @@
               ${STUDENTS.slice(3, 6).map((st) => `
                 <div class="py-2.5 flex items-center justify-between gap-2">
                   <span class="font-medium">${st.name}</span>
-                  <input type="number" value="${st.nilai}" min="0" max="100" class="w-16 text-center rounded-lg border border-[#DDE2DA] py-1 font-bold tabular-nums"/>
+                  <input type="number" data-rdm-score="1" value="${st.nilai}" min="0" max="100" class="w-16 text-center rounded-lg border border-[#DDE2DA] py-1 font-bold tabular-nums"/>
                 </div>`).join('')}
             </div>
+            <div class="text-[11px] text-[#6A6C6A]">KKM = 75. Persentase murid tuntas otomatis memengaruhi pilar <strong>Dampak Murid</strong>.</div>
           </div>`;
       } else if (key === 'perangkat') {
         body.innerHTML = `
@@ -851,14 +876,33 @@
 
     function submitDetailedForm() {
       const k = state.activeCatatKey;
-      if (k === 'tahfidz') state.metrics.tahfidz.value = Math.min(20, state.metrics.tahfidz.value + 1);
-      else if (k === 'jurnal') { state.jurnalCount++; state.metrics.kehadiran.value = Math.min(100, state.metrics.kehadiran.value + 2); }
-      else if (k === 'rdm') state.metrics.rdm.value = Math.min(5, state.metrics.rdm.value + 1);
-      else if (k === 'perangkat') state.metrics.perangkat.value = Math.min(4, state.metrics.perangkat.value + 1);
+      let msg = 'Catatan operasional tersimpan!';
+      if (k === 'tahfidz') {
+        state.tahfidzSessions++;
+        msg = `Log setoran tahfidz tercatat (${state.tahfidzSessions} sesi bulan ini).`;
+      } else if (k === 'jurnal') {
+        state.jurnalCount++;
+        state.metrics.disiplin.value = Math.min(100, state.metrics.disiplin.value + 1);
+        msg = `Jurnal KBM & absensi tersimpan · Disiplin ${Math.round(state.metrics.disiplin.value)}%.`;
+      } else if (k === 'rdm') {
+        const inputs = Array.from(document.querySelectorAll('[data-rdm-score]'));
+        const scores = inputs.map((el) => Math.max(0, Math.min(100, parseFloat(el.value) || 0)));
+        const passed = scores.filter((s) => s >= 75).length;
+        const passPct = scores.length ? Math.round((passed / scores.length) * 100) : 84;
+        state.rdmCompleted = Math.min(5, state.rdmCompleted + 1);
+        state.metrics.dampak.value = Math.round((state.metrics.dampak.value + passPct) / 2);
+        msg = `Nilai RDM tersimpan (${passed}/${scores.length} tuntas KKM) · Dampak Murid ${state.metrics.dampak.value}%.`;
+      } else if (k === 'perangkat') {
+        state.rppStatus = 'Menunggu Cek Wakakur';
+        msg = 'Perangkat ajar diunggah · Menunggu verifikasi kualitas Wakakur (tanpa poin instan).';
+      } else if (k === 'absensi') {
+        state.ekstraSessions++;
+        msg = 'Absensi kegiatan ekstra tersimpan.';
+      }
       closeCatat();
       switchTab('beranda');
       renderAll();
-      showToast(`Tersimpan! Skor KPI kini ${fmt(totalScore())}`);
+      showToast(msg);
     }
 
     // ============ NAVIGATION & CONTROLS ============
@@ -897,9 +941,9 @@
       });
     }
     function triggerPresensi() {
-      state.metrics.kehadiran.value = Math.min(100, state.metrics.kehadiran.value + 2);
+      state.metrics.disiplin.value = Math.min(100, state.metrics.disiplin.value + 1);
       renderAll();
-      showToast(`Presensi QR tercatat · Kehadiran ${state.metrics.kehadiran.value}%`);
+      showToast(`Presensi QR terverifikasi · Disiplin ${state.metrics.disiplin.value}%`);
     }
     function showModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
     function hideModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
