@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>OpenSchool ERP — ERP &amp; KPI Sekolah Open-Source</title>
+  <meta name="description" content="Aplikasi ERP &amp; KPI Sekolah Open-Source (Mobile-First, 0-Token) dengan Kartu Kinerja, Pentagon 5 Indikator SAW, dan Alur Catat Cepat." />
+  <meta name="theme-color" content="#163300" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .app-scroll::-webkit-scrollbar { width: 4px; }
+    .app-scroll::-webkit-scrollbar-thumb { background: rgba(22, 51, 0, 0.14); border-radius: 999px; }
+    .pl-card-shadow { box-shadow: 0 4px 18px rgba(22, 51, 0, 0.05), 0 1px 2px rgba(22, 51, 0, 0.03); }
+    #pentagonPoly { transition: all 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="bg-[#F2F4F1] text-[#0E0F0C] antialiased min-h-dvh flex flex-col items-center sm:py-5">
+
+  <!-- Subtle Demo Role Switcher Bar (for pitching & testing all 3 roles) -->
+  <div class="w-full max-w-[430px] px-3 pt-2 pb-2 sm:pb-3 flex items-center justify-between gap-2 text-[11px]">
+    <div class="inline-flex items-center bg-white border border-[#E2E6E0] rounded-full p-0.5 shadow-xs">
+      <button onclick="switchRole('pengajar')" id="roleBtn-pengajar" class="px-3 py-1 rounded-full bg-[#163300] text-white font-semibold transition cursor-pointer">Pengajar</button>
+      <button onclick="switchRole('kepala')" id="roleBtn-kepala" class="px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer">Kepala</button>
+      <button onclick="switchRole('admin')" id="roleBtn-admin" class="px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer">Admin/TU</button>
+    </div>
+    <button onclick="resetDemo()" class="px-2.5 py-1 rounded-full bg-white border border-[#E2E6E0] text-[#454745] hover:text-[#163300] font-medium cursor-pointer" title="Reset data demo ke awal">
+      Reset Demo
+    </button>
+  </div>
+
+  <!-- MAIN MOBILE-FIRST APP CONTAINER -->
+  <div class="relative w-full max-w-[430px] flex-1 sm:flex-none sm:h-[812px] bg-white sm:rounded-[36px] sm:shadow-2xl sm:border sm:border-[#DDE2DA] overflow-hidden flex flex-col">
+
+    <!-- Top Header (Wise Style: Avatar Left + Share/Status Pill Right) -->
+    <header class="flex items-center justify-between px-5 pt-4 pb-2 bg-white shrink-0">
+      <button onclick="openProfile()" title="Buka menu profil & pengaturan"
+        class="relative w-10 h-10 rounded-full bg-[#E8F5DC] border border-[#163300]/10 flex items-center justify-center font-bold text-sm text-[#163300] hover:scale-105 transition cursor-pointer">
+        <span id="headerAvatar">AH</span>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#9FE870] border-2 border-white"></span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="headerSchoolBadge" class="text-[11px] font-semibold text-[#6A6C6A] truncate max-w-[140px]">MAN Tahfidz</span>
+        <button onclick="openShareCard()"
+          class="px-3.5 py-1.5 rounded-full bg-[#F2F4F2] hover:bg-[#EAF4E2] text-[#163300] font-semibold text-[12px] flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          Rapor
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN AREA -->
+    <main id="mainScroll" class="flex-1 overflow-y-auto app-scroll px-5 pb-6 bg-white">
+
+      <!-- ============ TAB 1: BERANDA ============ -->
+      <section id="view-beranda" class="space-y-4">
+        <div class="pt-0.5 flex items-baseline justify-between">
+          <h1 class="text-[28px] font-extrabold tracking-tight text-[#0E0F0C] leading-tight">Beranda</h1>
+          <span class="text-[11px] font-semibold text-[#6A6C6A]">Ganjil 2026/27</span>
+        </div>
+
+        <!-- 2 Primary Wise Pills (Dynamic per Role) -->
+        <div class="flex items-center gap-2.5">
+          <button id="primaryAction1" onclick="handlePrimary1()"
+            class="px-6 py-2.5 rounded-full bg-[#9FE870] hover:bg-[#8FE05E] text-[#163300] font-bold text-[14px] transition cursor-pointer">
+            Catat
+          </button>
+          <button id="primaryAction2" onclick="handlePrimary2()"
+            class="px-4 py-2.5 rounded-full bg-[#EAF4E2] hover:bg-[#DFECCF] text-[#163300] font-semibold text-[14px] flex items-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <rect x="8" y="8" width="8" height="8" rx="1"/>
+            </svg>
+            <span id="primaryAction2Text">Presensi QR</span>
+          </button>
+        </div>
+
+        <!-- HERO 1: KARTU KINERJA (PREMIER LEAGUE #5 + GEOMETRIC GRADE EMBLEM) -->
+        <div id="heroBanner" class="relative overflow-hidden rounded-[22px] p-4 text-white transition-all duration-300"
+          style="background: linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%);">
+          <svg class="absolute -right-7 -bottom-7 w-36 h-36 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#9FE870" stroke-width="2">
+            <rect x="18" y="18" width="64" height="64" rx="4"/>
+            <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/>
+            <circle cx="50" cy="50" r="22"/>
+          </svg>
+
+          <div class="relative flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div id="heroName" class="text-[12px] font-medium text-white/80 truncate">Ust. Ahmad Hidayat, M.Pd</div>
+              <div id="heroRoleSub" class="text-[12px] font-semibold text-[#9FE870] mt-0.5 truncate">Guru Fiqih · Musyrif Tahfidz</div>
+              <div class="flex items-baseline gap-4 mt-3">
+                <div>
+                  <div id="heroStat1Val" class="text-[24px] font-extrabold leading-none tabular-nums">88,3</div>
+                  <div id="heroStat1Lbl" class="text-[10px] text-white/70 mt-1">Skor KPI</div>
+                </div>
+                <div class="h-7 w-[1px] bg-white/15"></div>
+                <div>
+                  <div id="heroStat2Val" class="text-[17px] font-bold leading-none tabular-nums">34</div>
+                  <div id="heroStat2Lbl" class="text-[10px] text-white/70 mt-1">Sesi</div>
+                </div>
+                <div class="h-7 w-[1px] bg-white/15"></div>
+                <div>
+                  <div id="heroStat3Val" class="text-[17px] font-bold leading-none tabular-nums">94%</div>
+                  <div id="heroStat3Lbl" class="text-[10px] text-white/70 mt-1">Hadir</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col items-center shrink-0">
+              <div id="heroEmblemSvg" class="w-13 h-13 flex items-center justify-center"></div>
+              <span id="heroGradeLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#9FE870] mt-1">Grade A · Unggul</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- HERO 2: PENTAGON 5 INDIKATOR PKG + REVEAL/HIDE -->
+        <div class="rounded-[22px] bg-[#F8FAF7] border border-[#E7ECE4] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div id="pentagonTitle" class="text-[14px] font-bold text-[#0E0F0C]">Profil 5 Indikator KPI</div>
+              <div id="pentagonInsight" class="text-[11px] text-[#6A6C6A]">Kuat di RPP &amp; Hadir · Tingkatkan Tahfidz</div>
+            </div>
+            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-[#E3E6E2] text-[#454745]">SAW 100%</span>
+          </div>
+
+          <div class="flex justify-center py-0.5">
+            <svg viewBox="0 0 280 205" class="w-[262px] h-[196px] overflow-visible">
+              <g id="pentagonGrid" fill="none" stroke="#E2E7DF" stroke-width="1"></g>
+              <g id="pentagonSpokes" stroke="#E9EDE7" stroke-width="1"></g>
+              <polygon id="pentagonPoly" points="" fill="#9FE870" fill-opacity="0.35" stroke="#163300" stroke-width="2.2" stroke-linejoin="round"/>
+              <g id="pentagonDots"></g>
+              <g id="pentagonLabels"></g>
+            </svg>
+          </div>
+
+          <div class="rounded-[12px] bg-white border border-[#E6ECE2] px-3 py-2 text-[11px] text-[#163300] flex items-center gap-2">
+            <span class="font-bold shrink-0">★</span>
+            <span id="triviaText">Bulan ini Anda sudah menyimak 320 halaman hafalan santri.</span>
+          </div>
+
+          <!-- REVEAL / HIDE TOGGLE -->
+          <button onclick="toggleRevealDetails()" id="revealBtn"
+            class="w-full pt-2 pb-1 flex items-center justify-center gap-1.5 text-[12px] font-bold text-[#163300] hover:opacity-75 transition cursor-pointer">
+            <span id="revealBtnText">Lihat rincian statistik</span>
+            <svg id="revealChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- COLLAPSIBLE DETAILS SECTION (HIDDEN BY DEFAULT) -->
+        <div id="detailsSection" class="hidden space-y-3.5 pt-1">
+          <div class="grid grid-cols-3 bg-[#F2F4F2] p-1 rounded-full text-[12px] font-semibold">
+            <button onclick="switchDetailTab('metrics')" id="dtab-metrics" class="py-1.5 rounded-full bg-white text-[#163300] shadow-xs cursor-pointer">Statistik</button>
+            <button onclick="switchDetailTab('trend')" id="dtab-trend" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Tren Grade</button>
+            <button onclick="switchDetailTab('badges')" id="dtab-badges" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Capaian</button>
+          </div>
+
+          <div id="dview-metrics" class="space-y-3"></div>
+
+          <div id="dview-trend" class="hidden rounded-[18px] bg-white p-4 pl-card-shadow border border-[#ECEEEB] space-y-3">
+            <div class="rounded-[10px] bg-[#F5FAF0] px-3 py-1.5 flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-[#163300]">30 Nov · Skor <span id="trendScoreTxt" class="tabular-nums">88,3</span></span>
+              <span id="trendDeltaTxt" class="font-bold text-[#2F6B00] tabular-nums">+2,1 vs Okt</span>
+            </div>
+            <div class="flex items-stretch gap-2">
+              <div class="flex flex-col justify-between text-[10px] font-bold py-1 w-11 shrink-0">
+                <span class="text-[#9A7400]">Grade S</span>
+                <span class="text-[#163300]">Grade A</span>
+                <span class="text-[#454745]">Grade B</span>
+                <span class="text-[#B44D00]">Grade C</span>
+              </div>
+              <div class="flex-1">
+                <svg viewBox="0 0 215 125" class="w-full h-[125px] overflow-visible">
+                  <line x1="0" y1="10" x2="210" y2="10" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="44" x2="210" y2="44" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="78" x2="210" y2="78" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="112" x2="210" y2="112" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                  <path id="hokTrendLine" d="" fill="none" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  <g id="hokTrendNodes"></g>
+                </svg>
+                <div class="flex justify-between text-[10px] text-[#6A6C6A] mt-1">
+                  <span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="dview-badges" class="hidden rounded-[18px] bg-white p-3.5 pl-card-shadow border border-[#ECEEEB] space-y-3">
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-[12px] bg-[#F7F8F6] p-2.5">
+                <div class="text-[15px] font-extrabold text-[#163300] tabular-nums">×3</div>
+                <div class="text-[10px] text-[#454745] mt-0.5 leading-tight">Bulan Zero Telat</div>
+              </div>
+              <div class="rounded-[12px] bg-[#F7F8F6] p-2.5">
+                <div id="badgePages" class="text-[15px] font-extrabold text-[#163300] tabular-nums">320</div>
+                <div class="text-[10px] text-[#454745] mt-0.5 leading-tight">Hal. Disimak</div>
+              </div>
+              <div class="rounded-[12px] bg-[#F7F8F6] p-2.5">
+                <div class="text-[15px] font-extrabold text-[#163300] tabular-nums">100%</div>
+                <div class="text-[10px] text-[#454745] mt-0.5 leading-tight">RPP Lengkap</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-full bg-[#EAF4E2] text-[#163300] text-[11px] font-semibold">Disiplin Administrasi</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#F5F1E3] text-[#7A5C00] text-[11px] font-semibold">Pembina Tahfidz Aktif</span>
+            </div>
+          </div>
+
+          <button onclick="toggleRevealDetails()" class="w-full py-2 text-[12px] font-semibold text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
+            Sembunyikan rincian ⌃
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ TAB 2 (DYNAMIC PER ROLE: JADWAL / TIM KPI / KEUANGAN) ============ -->
+      <section id="view-tab2" class="hidden space-y-4"></section>
+
+      <!-- ============ TAB 3 (DYNAMIC PER ROLE: SANTRI / UNIT / DIREKTORI) ============ -->
+      <section id="view-tab3" class="hidden space-y-4"></section>
+
+      <!-- ============ TAB 4 (DYNAMIC PER ROLE: TUGAS / KEUANGAN / ADMINISTRASI) ============ -->
+      <section id="view-tab4" class="hidden space-y-4"></section>
+
+    </main>
+
+    <!-- 4-TAB BOTTOM NAVIGATION -->
+    <nav class="shrink-0 bg-white border-t border-[#ECEEEB] px-3 py-2 grid grid-cols-4 gap-1">
+      <button onclick="switchTab('beranda')" id="nav-beranda" class="flex flex-col items-center gap-0.5 py-1 text-[#163300] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m3 10 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="text-[11px] font-bold">Beranda</span>
+      </button>
+      <button onclick="switchTab('tab2')" id="nav-tab2" class="flex flex-col items-center gap-0.5 py-1 text-[#6A6C6A] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span id="navLbl2" class="text-[11px] font-medium">Jadwal</span>
+      </button>
+      <button onclick="switchTab('tab3')" id="nav-tab3" class="flex flex-col items-center gap-0.5 py-1 text-[#6A6C6A] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span id="navLbl3" class="text-[11px] font-medium">Santri</span>
+      </button>
+      <button onclick="switchTab('tab4')" id="nav-tab4" class="flex flex-col items-center gap-0.5 py-1 text-[#6A6C6A] cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
+        <span id="navLbl4" class="text-[11px] font-medium">Tugas</span>
+      </button>
+    </nav>
+
+    <!-- ================================================================ -->
+    <!-- FULL-SCREEN CATAT STEP 1 (EXACT WISE "KE MANA INGIN MENGIRIM?")  -->
+    <!-- ================================================================ -->
+    <div id="catatStep1" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
+      <div class="px-5 pt-5 pb-2 shrink-0">
+        <button onclick="closeCatat()" class="w-10 h-10 rounded-full bg-[#F2F4F2] hover:bg-[#E7EBE6] flex items-center justify-center text-[#0E0F0C] font-bold text-base cursor-pointer">✕</button>
+      </div>
+      <div class="flex-1 overflow-y-auto app-scroll px-5 pb-6 space-y-5">
+        <h2 id="catatStep1Title" class="text-[26px] font-extrabold tracking-tight text-[#0E0F0C] leading-[1.15]">
+          Apa yang ingin Anda catat?
+        </h2>
+        <div class="relative">
+          <svg class="w-4 h-4 text-[#6A6C6A] absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="catatSearch" type="text" oninput="filterCatatList(this.value)" placeholder="Cari aktivitas, kelas, atau transaksi"
+            class="w-full rounded-full border border-[#8E938C] pl-11 pr-4 py-3 text-[14px] text-[#0E0F0C] placeholder:text-[#6A6C6A] focus:outline-none focus:border-[#163300]" />
+        </div>
+        <div id="catatShortcutSlot"></div>
+        <div>
+          <div class="text-[12px] font-semibold text-[#6A6C6A] pb-2 border-b border-[#ECEEEB]">Sering dicatat</div>
+          <div id="catatTypeList" class="divide-y divide-[#F2F4F2]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- FULL-SCREEN CATAT STEP 2 (EXACT WISE FOCUSED INPUT SCREEN)       -->
+    <!-- ================================================================ -->
+    <div id="catatStep2" class="hidden absolute inset-0 z-40 bg-white flex flex-col">
+      <div class="flex items-center justify-between px-5 pt-5 pb-3 shrink-0">
+        <button onclick="backToCatatStep1()" class="w-10 h-10 rounded-full bg-[#F2F4F2] hover:bg-[#E7EBE6] flex items-center justify-center text-[#0E0F0C] font-bold cursor-pointer">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="step2ImpactPill" class="px-3.5 py-1.5 rounded-full bg-[#F2F4F2] text-[12px] font-bold text-[#163300] tabular-nums">
+          +1 sesi = +1,25 poin KPI
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto app-scroll px-5 pt-4 pb-6 flex flex-col justify-between">
+        <div class="space-y-7">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="step2InputLabel" class="text-[15px] font-semibold text-[#0E0F0C]">Tambah sesi</span>
+              <select id="step2ContextSelect" class="rounded-full border border-[#E3E6E2] bg-white px-3.5 py-1.5 text-[13px] font-bold text-[#0E0F0C] focus:outline-none cursor-pointer"></select>
+            </div>
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <button onclick="nudgeStep2(-1)" class="w-9 h-9 rounded-full bg-[#F2F4F2] hover:bg-[#E8F5DC] text-[#163300] font-bold text-lg flex items-center justify-center cursor-pointer">−</button>
+              <input id="step2Amount" type="number" value="1" min="0" oninput="updateStep2Preview()"
+                class="w-28 text-right text-[40px] font-extrabold text-[#0E0F0C] tabular-nums leading-none focus:outline-none" />
+              <button onclick="nudgeStep2(1)" class="w-9 h-9 rounded-full bg-[#F2F4F2] hover:bg-[#E8F5DC] text-[#163300] font-bold text-lg flex items-center justify-center cursor-pointer">+</button>
+            </div>
+          </div>
+
+          <div id="step2QuickTags" class="flex flex-wrap gap-2"></div>
+          <div class="border-t border-[#ECEEEB]"></div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[15px] font-semibold text-[#0E0F0C]">Proyeksi skor KPI</span>
+              <span id="step2ProjGradePill" class="px-3 py-1 rounded-full bg-[#EAF4E2] text-[#163300] text-[12px] font-bold">Grade A</span>
+            </div>
+            <div class="flex items-baseline justify-end gap-2 pt-1">
+              <span id="step2ProjDelta" class="text-[14px] font-bold text-[#2F6B00] tabular-nums">+1,25</span>
+              <span id="step2ProjScore" class="text-[40px] font-extrabold text-[#163300] tabular-nums leading-none">89,6</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <div class="rounded-[22px] bg-[#F2F4F2] p-3.5 space-y-3">
+            <div class="flex items-center justify-center gap-1.5 text-[11px] text-[#454745] text-center px-2">
+              <span class="w-4 h-4 rounded-full border border-[#6A6C6A] text-[10px] inline-flex items-center justify-center shrink-0">i</span>
+              <span>Data tersimpan otomatis &amp; memperbarui <strong>Kartu Kinerja</strong> (0 token).</span>
+            </div>
+            <button onclick="submitStep2()" class="w-full py-3.5 rounded-full bg-[#9FE870] hover:bg-[#8FE05E] text-[#163300] font-bold text-[15px] transition cursor-pointer">
+              Simpan Catatan
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ PROFILE DRAWER (WISE HIDDEN MENU + CUSTOM SCHOOL NAME) ============ -->
+    <div id="profileDrawer" class="hidden absolute inset-0 z-30 bg-white flex flex-col">
+      <div class="flex items-center justify-between px-5 pt-5 pb-3 border-b border-[#ECEEEB]">
+        <button onclick="closeProfile()" class="w-9 h-9 rounded-full bg-[#F2F4F2] flex items-center justify-center font-bold cursor-pointer">✕</button>
+        <span class="text-[14px] font-bold">Akun &amp; Pengaturan</span>
+        <div class="w-9"></div>
+      </div>
+      <div class="flex-1 overflow-y-auto app-scroll px-5 py-4 space-y-5 text-[13px]">
+        <div class="space-y-2">
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#6A6C6A]">Nama Sekolah / Madrasah (Demo Live)</label>
+          <input id="schoolNameInput" type="text" oninput="updateSchoolName(this.value)"
+            class="w-full rounded-xl border border-[#DDE2DA] px-3.5 py-2 text-[13px] font-semibold focus:outline-none focus:border-[#163300]" />
+        </div>
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6A6C6A] mb-1.5">Akun &amp; Kinerja</div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-2.5 flex justify-between"><span>Kotak Masuk Pembinaan</span><span class="text-[#6A6C6A]">›</span></div>
+            <div class="py-2.5 flex justify-between"><span>Rapor PKG &amp; Sertifikat (PDF)</span><span class="text-[#6A6C6A]">›</span></div>
+            <div class="py-2.5 flex justify-between"><span>Asisten AI (Opsional / BYOK)</span><span class="text-[11px] text-[#6A6C6A]">0-Token</span></div>
+          </div>
+        </div>
+        <div class="pt-2 text-center text-[11px] text-[#6A6C6A]">OpenSchool ERP · Lisensi AGPLv3 · v1.0</div>
+      </div>
+    </div>
+
+    <!-- ============ SHAREABLE RAPOR MODAL ============ -->
+    <div id="shareModal" class="hidden absolute inset-0 z-40 bg-black/60 flex items-center justify-center p-5">
+      <div class="w-full rounded-[24px] overflow-hidden shadow-2xl bg-[#102400] text-white border border-[#9FE870]/30 p-5 space-y-4">
+        <div class="flex items-center justify-between text-[11px] text-[#CBEF9C]">
+          <span id="shareSchool" class="font-semibold tracking-wider uppercase">MAN Tahfidz · Rapor KPI</span>
+          <button onclick="closeShareCard()" class="w-7 h-7 rounded-full bg-white/10 text-white font-bold cursor-pointer">✕</button>
+        </div>
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-white/70">Semester Ganjil 2026/27</div>
+            <div id="shareName" class="text-[19px] font-extrabold leading-tight mt-0.5">Ust. Ahmad Hidayat</div>
+            <div id="shareRole" class="text-[11px] text-[#9FE870]">Guru Fiqih · Musyrif Tahfidz</div>
+          </div>
+          <div id="shareEmblem" class="w-12 h-12 flex items-center justify-center"></div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="rounded-xl bg-white/10 p-2.5 text-center">
+            <div id="shareScore" class="text-[20px] font-extrabold text-[#9FE870] tabular-nums">88,3</div>
+            <div class="text-[10px] text-white/70">Skor KPI</div>
+          </div>
+          <div class="rounded-xl bg-white/10 p-2.5 text-center">
+            <div id="shareAttend" class="text-[20px] font-extrabold tabular-nums">94%</div>
+            <div class="text-[10px] text-white/70">Kehadiran</div>
+          </div>
+          <div class="rounded-xl bg-white/10 p-2.5 text-center">
+            <div id="sharePages" class="text-[20px] font-extrabold tabular-nums">320</div>
+            <div class="text-[10px] text-white/70">Hal. Simak</div>
+          </div>
+        </div>
+        <button onclick="closeShareCard()" class="w-full py-2.5 rounded-full bg-[#9FE870] text-[#163300] font-bold text-[13px] cursor-pointer">
+          Tutup Preview
+        </button>
+      </div>
+    </div>
+
+    <div id="toast" class="hidden absolute bottom-20 left-5 right-5 z-50 bg-[#163300] text-white text-[12px] font-medium px-4 py-2.5 rounded-full text-center shadow-lg"></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'openschool_erp_demo_v1';
+    const DEFAULT_STATE = {
+      role: 'pengajar',
+      schoolName: 'MAN Tahfidz',
+      detailsOpen: false,
+      detailTab: 'metrics',
+      activeTab: 'beranda',
+      activeCatatKey: 'tahfidz',
+      activeTag: 0,
+      pendingApprovals: 3,
+      sppCollectedPct: 84,
+      cashMillions: 42.5,
+      metrics: {
+        tahfidz:   { name: 'Setoran Tahfidz',       short: 'Tahfidz',   unit: 'sesi',    weight: 25, target: 20,  value: 16,  step: 1,   max: 20,  impact: '+1 sesi = +1,25 poin KPI',     inputLabel: 'Tambah sesi tahfidz',   contexts: ['Halaqah B · Ashar', 'Halaqah A · Pagi', 'Setoran Mandiri'], tags: ['Lancar', 'Murojaah', 'Ziyadah Baru'], desc: 'Catat sesi & halaman setoran santri' },
+        kehadiran: { name: 'Jurnal Mengajar Kelas', short: 'Hadir',     unit: '%',       weight: 25, target: 100, value: 94,  step: 2,   max: 100, impact: '+2% hadir = +0,50 poin KPI',   inputLabel: 'Tambah kehadiran (%)',  contexts: ['Fiqih · Kelas XI-A', 'Fiqih · Kelas XI-B', 'Akhlaq · Kelas X-A'], tags: ['Tepat Waktu', 'Materi Tuntas'], desc: 'Isi jurnal & realisasi jam mengajar' },
+        rdm:       { name: 'Input Nilai RDM',       short: 'RDM',       unit: 'kelas',   weight: 20, target: 5,   value: 4,   step: 1,   max: 5,   impact: '+1 kelas = +4,00 poin KPI',    inputLabel: 'Kelas RDM difinalisasi',contexts: ['Fiqih · Kelas XI-B', 'Fiqih · Kelas XI-A'], tags: ['Nilai Harian', 'Final Rapor'], desc: 'Finalisasi nilai rapor digital madrasah' },
+        perangkat: { name: 'Unggah Perangkat Ajar', short: 'RPP',       unit: 'dokumen', weight: 15, target: 4,   value: 4,   step: 1,   max: 4,   impact: '+1 dokumen = +3,75 poin KPI',  inputLabel: 'Dokumen diunggah',      contexts: ['Modul Ajar / RPP', 'Silabus / ATP', 'Berkas EMIS'], tags: ['Siap Verifikasi TU', 'Revisi'], desc: 'Upload RPP, ATP, Promes, atau EMIS' },
+        evaluasi:  { name: 'Catatan Evaluasi',      short: 'Evaluasi',  unit: 'bintang', weight: 15, target: 5,   value: 4.6, step: 0.1, max: 5,   impact: '+0,1 skor = +0,30 poin KPI',   inputLabel: 'Penyesuaian skor',      contexts: ['Supervisi Kepala', 'Survei Santri'], tags: ['Tindak Lanjut'], desc: 'Refleksi hasil supervisi & survei wali' }
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let state = loadState();
+    const saveState = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {} };
+    const fmt = (n) => Number(n).toFixed(1).replace('.', ',');
+    const ratioOf = (m) => Math.min(1, Math.max(0, m.value / m.target));
+    const totalScore = (custom = state.metrics) => Object.values(custom).reduce((s, m) => s + ratioOf(m) * m.weight, 0);
+
+    function getTier(score) {
+      if (score >= 93) return { letter: 'S', label: 'Teladan', banner: 'linear-gradient(135deg, #2D2305 0%, #4A3908 55%, #1E1804 100%)', emblemStroke: '#F5D36C', emblemFill: '#F5D36C', emblemText: '#2D2305', polyFill: '#F5D36C', polyStroke: '#7A5C00' };
+      if (score >= 85) return { letter: 'A', label: 'Unggul',  banner: 'linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%)', emblemStroke: '#9FE870', emblemFill: '#9FE870', emblemText: '#163300', polyFill: '#9FE870', polyStroke: '#163300' };
+      if (score >= 75) return { letter: 'B', label: 'Baik',    banner: 'linear-gradient(135deg, #1E332B 0%, #2B493D 60%, #162620 100%)', emblemStroke: '#A6D8C0', emblemFill: '#A6D8C0', emblemText: '#162620', polyFill: '#8AC9AD', polyStroke: '#1E332B' };
+      return { letter: 'C', label: 'Pembinaan', banner: 'linear-gradient(135deg, #4A2107 0%, #6B320D 60%, #361704 100%)', emblemStroke: '#F7B27A', emblemFill: '#F7B27A', emblemText: '#4A2107', polyFill: '#F7B27A', polyStroke: '#9A3F00' };
+    }
+
+    function emblemSVG(tier, size = 48) {
+      return `<svg width="${size}" height="${size}" viewBox="0 0 60 60">
+        <rect x="13" y="13" width="34" height="34" rx="5" fill="${tier.emblemFill}" fill-opacity="0.18" stroke="${tier.emblemStroke}" stroke-width="2.2"/>
+        <rect x="13" y="13" width="34" height="34" rx="5" transform="rotate(45 30 30)" fill="${tier.emblemFill}" fill-opacity="0.22" stroke="${tier.emblemStroke}" stroke-width="2.2"/>
+        <circle cx="30" cy="30" r="13.5" fill="${tier.emblemFill}"/>
+        <text x="30" y="35.5" text-anchor="middle" font-size="16" font-weight="800" fill="${tier.emblemText}">${tier.letter}</text>
+      </svg>`;
+    }
+
+    function renderPentagon(tier) {
+      const cx = 140, cy = 104, R = 70;
+      const order = ['kehadiran', 'tahfidz', 'rdm', 'perangkat', 'evaluasi'];
+      const angles = order.map((_, i) => (-90 + i * 72) * Math.PI / 180);
+      document.getElementById('pentagonGrid').innerHTML = [1, 0.75, 0.5, 0.25].map((lv) =>
+        `<polygon points="${angles.map((a) => `${(cx + R * lv * Math.cos(a)).toFixed(1)},${(cy + R * lv * Math.sin(a)).toFixed(1)}`).join(' ')}"/>`
+      ).join('');
+      document.getElementById('pentagonSpokes').innerHTML = angles.map((a) =>
+        `<line x1="${cx}" y1="${cy}" x2="${(cx + R * Math.cos(a)).toFixed(1)}" y2="${(cy + R * Math.sin(a)).toFixed(1)}"/>`
+      ).join('');
+      const dataPts = order.map((key, i) => {
+        const r = Math.max(0.15, ratioOf(state.metrics[key])) * R;
+        return [cx + r * Math.cos(angles[i]), cy + r * Math.sin(angles[i])];
+      });
+      const poly = document.getElementById('pentagonPoly');
+      poly.setAttribute('points', dataPts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
+      poly.setAttribute('fill', tier.polyFill);
+      poly.setAttribute('stroke', tier.polyStroke);
+      document.getElementById('pentagonDots').innerHTML = dataPts.map((p) =>
+        `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${tier.polyStroke}" stroke="#FFFFFF" stroke-width="1.5"/>`
+      ).join('');
+      const offsets = [[0, -13, 'middle'], [13, -2, 'start'], [10, 14, 'start'], [-10, 14, 'end'], [-13, -2, 'end']];
+      document.getElementById('pentagonLabels').innerHTML = order.map((key, i) => {
+        const lx = cx + (R + 4) * Math.cos(angles[i]) + offsets[i][0];
+        const ly = cy + (R + 4) * Math.sin(angles[i]) + offsets[i][1];
+        const pct = Math.round(ratioOf(state.metrics[key]) * 100);
+        const low = pct < 75;
+        return `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${offsets[i][2]}" font-size="10.5" font-weight="700" fill="${low ? '#B44D00' : '#0E0F0C'}">
+          ${state.metrics[key].short}<tspan x="${lx.toFixed(1)}" dy="11.5" font-size="9.5" font-weight="600" fill="${low ? '#B44D00' : '#6A6C6A'}">${pct}%</tspan>
+        </text>`;
+      }).join('');
+      const sorted = order.map((k) => ({ k, pct: ratioOf(state.metrics[k]) })).sort((a, b) => a.pct - b.pct);
+      document.getElementById('pentagonInsight').textContent = sorted[0].pct >= 0.92
+        ? 'Profil seimbang di seluruh 5 indikator PKG!'
+        : `Kuat di ${state.metrics[sorted[4].k].short} · Tingkatkan ${state.metrics[sorted[0].k].short}`;
+    }
+
+    function renderTrend(score, tier) {
+      const toY = (s) => 112 - ((Math.max(65, Math.min(100, s)) - 65) / 35) * 102;
+      const pts = [[8, toY(76.4)], [58, toY(80.2)], [108, toY(83.5)], [158, toY(86.2)], [206, toY(score)]];
+      document.getElementById('hokTrendLine').setAttribute('d', pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1].toFixed(1)}`).join(' '));
+      document.getElementById('hokTrendNodes').innerHTML = pts.map((p, i) =>
+        `<circle cx="${p[0]}" cy="${p[1].toFixed(1)}" r="${i === 4 ? 5 : 3.6}" fill="${i === 4 ? tier.polyStroke : '#FFFFFF'}" stroke="${i === 4 ? '#FFFFFF' : '#C59B27'}" stroke-width="2.2"/>`
+      ).join('');
+      document.getElementById('trendScoreTxt').textContent = fmt(score);
+      const d = score - 86.2;
+      const dEl = document.getElementById('trendDeltaTxt');
+      dEl.textContent = `${d >= 0 ? '+' : ''}${fmt(d)} vs Okt`;
+      dEl.style.color = d >= 0 ? '#2F6B00' : '#B44D00';
+    }
+
+    function renderRoleContent() {
+      const score = totalScore();
+      const tier = getTier(score);
+      const sesiTotal = 18 + Math.round(state.metrics.tahfidz.value);
+      const pagesTotal = Math.round(state.metrics.tahfidz.value * 20);
+
+      // Role switcher styling
+      ['pengajar', 'kepala', 'admin'].forEach((r) => {
+        const b = document.getElementById('roleBtn-' + r);
+        b.className = r === state.role
+          ? 'px-3 py-1 rounded-full bg-[#163300] text-white font-semibold transition cursor-pointer'
+          : 'px-3 py-1 rounded-full text-[#454745] font-medium transition cursor-pointer';
+      });
+
+      document.getElementById('headerSchoolBadge').textContent = state.schoolName;
+      document.getElementById('schoolNameInput').value = state.schoolName;
+      document.getElementById('shareSchool').textContent = `${state.schoolName} · Rapor KPI`;
+
+      const roleMeta = {
+        pengajar: {
+          avatar: 'AH', name: 'Ust. Ahmad Hidayat, M.Pd', sub: 'Guru Fiqih · Musyrif Tahfidz',
+          btn1: 'Catat', btn2: 'Presensi QR',
+          s1v: fmt(score), s1l: 'Skor KPI', s2v: sesiTotal, s2l: 'Sesi', s3v: `${Math.round(state.metrics.kehadiran.value)}%`, s3l: 'Hadir',
+          nav: ['Jadwal', 'Santri', 'Tugas'],
+          trivia: `Bulan ini Anda sudah menyimak ${pagesTotal} halaman hafalan santri.`
+        },
+        kepala: {
+          avatar: 'KH', name: 'Dr. H. Sulaiman, M.Ag', sub: `Kepala ${state.schoolName}`,
+          btn1: `Persetujuan (${state.pendingApprovals})`, btn2: 'Supervisi',
+          s1v: fmt(score), s1l: 'Indeks Mutu', s2v: '24', s2l: 'Pengajar', s3v: `${state.sppCollectedPct}%`, s3l: 'SPP Lunas',
+          nav: ['Tim KPI', 'Unit', 'Keuangan'],
+          trivia: `2 guru perlu pembinaan RDM · 22 guru sudah mencapai Grade A/B.`
+        },
+        admin: {
+          avatar: 'TU', name: 'Nadia Rahmawati, S.E', sub: 'Bendahara & Operator TU',
+          btn1: 'Catat', btn2: 'Verifikasi',
+          s1v: `Rp${fmt(state.cashMillions)}jt`, s1l: 'Kas Masuk', s2v: `${state.sppCollectedPct}%`, s2l: 'SPP Lunas', s3v: '6', s3l: 'Antrean',
+          nav: ['Keuangan', 'Direktori', 'Berkas'],
+          trivia: `6 bukti transfer SPP & 4 perangkat ajar guru menunggu verifikasi hari ini.`
+        }
+      }[state.role];
+
+      document.getElementById('headerAvatar').textContent = roleMeta.avatar;
+      document.getElementById('primaryAction1').textContent = roleMeta.btn1;
+      document.getElementById('primaryAction2Text').textContent = roleMeta.btn2;
+      document.getElementById('heroName').textContent = roleMeta.name;
+      document.getElementById('heroRoleSub').textContent = roleMeta.sub;
+      document.getElementById('heroStat1Val').textContent = roleMeta.s1v;
+      document.getElementById('heroStat1Lbl').textContent = roleMeta.s1l;
+      document.getElementById('heroStat2Val').textContent = roleMeta.s2v;
+      document.getElementById('heroStat2Lbl').textContent = roleMeta.s2l;
+      document.getElementById('heroStat3Val').textContent = roleMeta.s3v;
+      document.getElementById('heroStat3Lbl').textContent = roleMeta.s3l;
+      document.getElementById('triviaText').textContent = roleMeta.trivia;
+      document.getElementById('navLbl2').textContent = roleMeta.nav[0];
+      document.getElementById('navLbl3').textContent = roleMeta.nav[1];
+      document.getElementById('navLbl4').textContent = roleMeta.nav[2];
+
+      document.getElementById('heroBanner').style.background = tier.banner;
+      document.getElementById('heroEmblemSvg').innerHTML = emblemSVG(tier, 50);
+      document.getElementById('heroGradeLabel').textContent = `Grade ${tier.letter} · ${tier.label}`;
+      document.getElementById('heroGradeLabel').style.color = tier.emblemStroke;
+
+      document.getElementById('shareName').textContent = roleMeta.name;
+      document.getElementById('shareRole').textContent = roleMeta.sub;
+      document.getElementById('shareEmblem').innerHTML = emblemSVG(tier, 48);
+      document.getElementById('shareScore').textContent = fmt(score);
+      document.getElementById('shareAttend').textContent = `${Math.round(state.metrics.kehadiran.value)}%`;
+      document.getElementById('sharePages').textContent = pagesTotal;
+      document.getElementById('badgePages').textContent = pagesTotal;
+
+      // Detailed Metrics inside Reveal/Hide
+      document.getElementById('dview-metrics').innerHTML = `
+        <div class="rounded-[18px] bg-white p-3.5 pl-card-shadow border border-[#ECEEEB]">
+          <div class="text-[12px] font-bold text-[#163300] mb-1.5">Pengajaran &amp; Kehadiran</div>
+          <div class="divide-y divide-[#F0F2EF] text-[12px]">
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kehadiran Mengajar</span><span class="font-bold tabular-nums">${Math.round(state.metrics.kehadiran.value)}%</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Jurnal Kelas Terisi</span><span class="font-bold tabular-nums">28 / 28</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Keterlambatan</span><span class="font-bold tabular-nums text-[#163300]">0</span></div>
+          </div>
+        </div>
+        <div class="rounded-[18px] bg-white p-3.5 pl-card-shadow border border-[#ECEEEB]">
+          <div class="text-[12px] font-bold text-[#163300] mb-1.5">Tahfidz, RDM &amp; Evaluasi</div>
+          <div class="divide-y divide-[#F0F2EF] text-[12px]">
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Sesi Halaqah Bulan Ini</span><span class="font-bold tabular-nums">${Math.round(state.metrics.tahfidz.value)} / 20</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Kelas RDM Final</span><span class="font-bold tabular-nums">${Math.round(state.metrics.rdm.value)} / 5</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Perangkat Ajar &amp; EMIS</span><span class="font-bold tabular-nums">${Math.round(state.metrics.perangkat.value)} / 4</span></div>
+            <div class="py-2 flex justify-between"><span class="text-[#454745]">Survei Santri &amp; Wali</span><span class="font-bold tabular-nums">${fmt(state.metrics.evaluasi.value)} / 5,0</span></div>
+          </div>
+        </div>
+      `;
+
+      renderSecondaryTabs();
+      renderPentagon(tier);
+      renderTrend(score, tier);
+      saveState();
+    }
+
+    function renderSecondaryTabs() {
+      if (state.role === 'pengajar') {
+        document.getElementById('view-tab2').innerHTML = `
+          <div class="pt-1 flex items-end justify-between"><h2 class="text-[26px] font-extrabold">Jadwal</h2><span class="text-[12px] text-[#6A6C6A]">Hari ini</span></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3.5 flex justify-between items-center"><div><div class="text-[14px] font-bold">Fiqih · Kelas XI-A</div><div class="text-[12px] text-[#6A6C6A]">07:30 – 09:00 · Ruang 204</div></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EAF4E2] text-[#163300]">Selesai</span></div>
+            <div class="py-3.5 flex justify-between items-center"><div><div class="text-[14px] font-bold">Halaqah Ashar · Kelompok B</div><div class="text-[12px] text-[#6A6C6A]">15:30 – 16:45 · Pendopo</div></div><button onclick="openCatatStep2('tahfidz')" class="text-[12px] font-bold px-3.5 py-1.5 rounded-full bg-[#9FE870] text-[#163300] cursor-pointer">Catat</button></div>
+          </div>`;
+        document.getElementById('view-tab3').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Santri Binaan</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-semibold">Ahmad Fauzan</div><div class="text-[12px] text-[#6A6C6A]">Juz 6 · Hal 14 (Lancar)</div></div><span class="text-[12px] font-bold text-[#163300]">On-track</span></div>
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-semibold">M. Zaki Pratama</div><div class="text-[12px] text-[#6A6C6A]">Juz 4 · Murojaah 2 hari</div></div><span class="text-[12px] font-bold text-[#9A5B00]">Perlu cek</span></div>
+          </div>`;
+        document.getElementById('view-tab4').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Tugas &amp; RDM</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3.5 flex justify-between items-center"><div><div class="text-[14px] font-bold">Finalisasi Nilai RDM XI-B</div><div class="text-[12px] text-[#6A6C6A]">Tenggat H-4 · Bobot 20%</div></div><button onclick="openCatatStep2('rdm')" class="px-3.5 py-1.5 rounded-full bg-[#9FE870] text-[#163300] text-[12px] font-bold cursor-pointer">Isi</button></div>
+            <div class="py-3.5 flex justify-between items-center"><div><div class="text-[14px] font-bold">Perangkat Ajar &amp; RPP</div><div class="text-[12px] text-[#6A6C6A]">4/4 dokumen diverifikasi TU</div></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EAF4E2] text-[#163300]">Lengkap</span></div>
+          </div>`;
+      } else if (state.role === 'kepala') {
+        document.getElementById('view-tab2').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Tim &amp; KPI</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">Ust. Ahmad Hidayat</div><div class="text-[12px] text-[#6A6C6A]">Guru Fiqih · Musyrif</div></div><span class="text-[13px] font-extrabold text-[#163300] tabular-nums">${fmt(totalScore())} · A</span></div>
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">Ustzh. Siti Aminah</div><div class="text-[12px] text-[#6A6C6A]">Guru Bahasa Arab</div></div><span class="text-[13px] font-extrabold text-[#163300] tabular-nums">92,4 · A</span></div>
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">Ust. Rahmat Fauzi</div><div class="text-[12px] text-[#6A6C6A]">RDM belum final (2 kelas)</div></div><span class="text-[13px] font-extrabold text-[#B44D00] tabular-nums">71,2 · C</span></div>
+          </div>`;
+        document.getElementById('view-tab3').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Unit &amp; Asrama</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between"><div><div class="text-[14px] font-bold">Program Tahfidz Putra</div><div class="text-[12px] text-[#6A6C6A]">120 santri · 88% on-track</div></div><span class="text-[12px] font-bold text-[#163300]">Unggul</span></div>
+            <div class="py-3 flex justify-between"><div><div class="text-[14px] font-bold">Akademik &amp; RDM</div><div class="text-[12px] text-[#6A6C6A]">15/18 kelas sudah final</div></div><span class="text-[12px] font-bold text-[#9A5B00]">H-4</span></div>
+          </div>`;
+        document.getElementById('view-tab4').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Keuangan</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between"><span>Kolektibilitas SPP</span><span class="font-bold tabular-nums">${state.sppCollectedPct}%</span></div>
+            <div class="py-3 flex justify-between"><span>Kas Masuk Bulan Ini</span><span class="font-bold tabular-nums">Rp${fmt(state.cashMillions)} jt</span></div>
+          </div>`;
+      } else {
+        document.getElementById('view-tab2').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Keuangan &amp; SPP</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">Ahmad Fauzan · XI-A</div><div class="text-[12px] text-[#6A6C6A]">SPP Nov · Transfer BSI</div></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EAF4E2] text-[#163300]">Lunas</span></div>
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">M. Zaki Pratama · X-B</div><div class="text-[12px] text-[#6A6C6A]">SPP Nov · Rp500.000</div></div><button onclick="markSppPaid()" class="text-[12px] font-bold px-3 py-1 rounded-full bg-[#9FE870] text-[#163300] cursor-pointer">Tandai Lunas</button></div>
+          </div>`;
+        document.getElementById('view-tab3').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Direktori</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between"><span>Total Santri Aktif</span><span class="font-bold tabular-nums">240</span></div>
+            <div class="py-3 flex justify-between"><span>Total Guru &amp; Musyrif</span><span class="font-bold tabular-nums">24</span></div>
+          </div>`;
+        document.getElementById('view-tab4').innerHTML = `
+          <div class="pt-1"><h2 class="text-[26px] font-extrabold">Verifikasi Berkas</h2></div>
+          <div class="divide-y divide-[#ECEEEB] border-y border-[#ECEEEB]">
+            <div class="py-3 flex justify-between items-center"><div><div class="text-[14px] font-bold">RPP Fiqih · Ust. Ahmad</div><div class="text-[12px] text-[#6A6C6A]">4 dokumen lengkap</div></div><span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#EAF4E2] text-[#163300]">Terverifikasi</span></div>
+          </div>`;
+      }
+    }
+
+    // ============ ACTIONS ============
+    function handlePrimary1() {
+      if (state.role === 'kepala') {
+        if (state.pendingApprovals > 0) {
+          state.pendingApprovals--;
+          renderRoleContent();
+          showToast('1 pengajuan disetujui! Antrean berkurang.');
+        } else {
+          showToast('Semua pengajuan hari ini sudah disetujui.');
+        }
+      } else {
+        openCatatStep1();
+      }
+    }
+
+    function handlePrimary2() {
+      if (state.role === 'pengajar') {
+        state.metrics.kehadiran.value = Math.min(100, state.metrics.kehadiran.value + 2);
+        renderRoleContent();
+        showToast(`Presensi QR tercatat · Kehadiran ${state.metrics.kehadiran.value}%`);
+      } else if (state.role === 'kepala') {
+        showToast('Catatan supervisi terkirim ke Kotak Masuk pengajar.');
+      } else {
+        markSppPaid();
+      }
+    }
+
+    function markSppPaid() {
+      state.sppCollectedPct = Math.min(100, state.sppCollectedPct + 2);
+      state.cashMillions = +(state.cashMillions + 0.5).toFixed(1);
+      renderRoleContent();
+      showToast(`SPP ditandai Lunas · Kolektibilitas ${state.sppCollectedPct}%`);
+    }
+
+    function switchRole(r) {
+      state.role = r;
+      switchTab('beranda');
+      renderRoleContent();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['beranda', 'tab2', 'tab3', 'tab4'].forEach((t) => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const nav = document.getElementById('nav-' + t);
+        nav.classList.toggle('text-[#163300]', t === tab);
+        nav.classList.toggle('text-[#6A6C6A]', t !== tab);
+        nav.querySelector('span').classList.toggle('font-bold', t === tab);
+        nav.querySelector('span').classList.toggle('font-medium', t !== tab);
+      });
+      document.getElementById('mainScroll').scrollTop = 0;
+    }
+
+    function toggleRevealDetails() {
+      state.detailsOpen = !state.detailsOpen;
+      document.getElementById('detailsSection').classList.toggle('hidden', !state.detailsOpen);
+      document.getElementById('revealBtnText').textContent = state.detailsOpen ? 'Sembunyikan rincian' : 'Lihat rincian statistik';
+      document.getElementById('revealChevron').style.transform = state.detailsOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function switchDetailTab(tab) {
+      state.detailTab = tab;
+      ['metrics', 'trend', 'badges'].forEach((t) => {
+        document.getElementById('dview-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('dtab-' + t).className = t === tab
+          ? 'py-1.5 rounded-full bg-white text-[#163300] shadow-xs cursor-pointer'
+          : 'py-1.5 rounded-full text-[#6A6C6A] cursor-pointer';
+      });
+    }
+
+    // ============ FULL-SCREEN CATAT FLOW ============
+    const catatItems = [
+      { key: 'tahfidz',   badge: 'TH', bg: '#EAF4E2', fg: '#163300' },
+      { key: 'kehadiran', badge: 'JR', bg: '#E6F0FA', fg: '#0E3A66' },
+      { key: 'rdm',       badge: 'RD', bg: '#FDF4E7', fg: '#8A4B00' },
+      { key: 'perangkat', badge: 'RP', bg: '#F2F0FA', fg: '#3E277A' }
+    ];
+
+    function filterCatatList(q = '') {
+      const s = q.trim().toLowerCase();
+      const filtered = catatItems.filter((it) => {
+        const m = state.metrics[it.key];
+        return m.name.toLowerCase().includes(s) || m.desc.toLowerCase().includes(s);
+      });
+      document.getElementById('catatTypeList').innerHTML = filtered.map((it) => {
+        const m = state.metrics[it.key];
+        return `<button onclick="openCatatStep2('${it.key}')" class="w-full py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAFBF9] cursor-pointer">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-full font-bold text-xs flex items-center justify-center shrink-0" style="background:${it.bg};color:${it.fg}">${it.badge}</div>
+            <div class="min-w-0"><div class="text-[15px] font-bold truncate">${m.name}</div><div class="text-[12px] text-[#6A6C6A] truncate">${m.desc}</div></div>
+          </div>
+          <span class="text-[#6A6C6A] text-lg shrink-0">›</span>
+        </button>`;
+      }).join('') || `<div class="py-8 text-center text-[13px] text-[#6A6C6A]">Aktivitas tidak ditemukan.</div>`;
+    }
+
+    function openCatatStep1() {
+      document.getElementById('catatSearch').value = '';
+      document.getElementById('catatShortcutSlot').innerHTML = `
+        <button onclick="openCatatStep2('tahfidz')" class="w-full rounded-[20px] border border-dashed border-[#D2D7D0] bg-[#FAFBF9] hover:bg-[#F2F8EC] p-4 flex items-center justify-between gap-3 text-left transition cursor-pointer">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-full bg-[#9FE870] text-[#163300] font-extrabold text-sm flex items-center justify-center shrink-0">⏱</div>
+            <div><div class="text-[14px] font-bold">Halaqah Ashar sedang berlangsung</div><div class="text-[12px] text-[#6A6C6A]">15:30 · Kelompok B · 18 santri</div></div>
+          </div>
+          <span class="text-[#6A6C6A] text-lg">›</span>
+        </button>`;
+      filterCatatList('');
+      document.getElementById('catatStep2').classList.add('hidden');
+      document.getElementById('catatStep1').classList.remove('hidden');
+    }
+
+    function openCatatStep2(key) {
+      state.activeCatatKey = key;
+      state.activeTag = 0;
+      const m = state.metrics[key];
+      document.getElementById('step2ImpactPill').textContent = m.impact;
+      document.getElementById('step2InputLabel').textContent = m.inputLabel;
+      document.getElementById('step2ContextSelect').innerHTML = m.contexts.map((c) => `<option>${c}</option>`).join('');
+      const amtEl = document.getElementById('step2Amount');
+      amtEl.step = m.step; amtEl.value = m.step;
+      renderStep2Tags();
+      updateStep2Preview();
+      document.getElementById('catatStep1').classList.add('hidden');
+      document.getElementById('catatStep2').classList.remove('hidden');
+    }
+
+    function renderStep2Tags() {
+      const m = state.metrics[state.activeCatatKey];
+      document.getElementById('step2QuickTags').innerHTML = m.tags.map((t, i) =>
+        `<button onclick="state.activeTag=${i};renderStep2Tags()" class="px-3.5 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer ${i === state.activeTag ? 'bg-[#163300] text-white' : 'bg-[#F2F4F2] text-[#454745]'}">${t}</button>`
+      ).join('');
+    }
+
+    function nudgeStep2(dir) {
+      const m = state.metrics[state.activeCatatKey];
+      const el = document.getElementById('step2Amount');
+      let v = Math.max(0, Math.min(m.target, (parseFloat(el.value) || 0) + dir * m.step));
+      el.value = m.step < 1 ? v.toFixed(1) : Math.round(v);
+      updateStep2Preview();
+    }
+
+    function updateStep2Preview() {
+      const k = state.activeCatatKey;
+      const m = state.metrics[k];
+      const addVal = Math.max(0, parseFloat(document.getElementById('step2Amount').value) || 0);
+      const cur = totalScore();
+      const sim = JSON.parse(JSON.stringify(state.metrics));
+      sim[k].value = Math.min(m.max, m.value + addVal);
+      const nxt = totalScore(sim);
+      const delta = Math.max(0, nxt - cur);
+      const nt = getTier(nxt);
+      document.getElementById('step2ProjScore').textContent = fmt(nxt);
+      document.getElementById('step2ProjDelta').textContent = delta > 0 ? `+${fmt(delta)}` : 'Target penuh';
+      document.getElementById('step2ProjGradePill').textContent = `Grade ${nt.letter} · ${nt.label}`;
+    }
+
+    function submitStep2() {
+      const k = state.activeCatatKey;
+      const m = state.metrics[k];
+      const addVal = Math.max(0, parseFloat(document.getElementById('step2Amount').value) || 0);
+      m.value = Math.min(m.max, +(m.value + addVal).toFixed(1));
+      closeCatat();
+      switchTab('beranda');
+      renderRoleContent();
+      showToast(`${m.name} tersimpan! Skor KPI kini ${fmt(totalScore())}`);
+    }
+
+    function backToCatatStep1() { document.getElementById('catatStep2').classList.add('hidden'); document.getElementById('catatStep1').classList.remove('hidden'); }
+    function closeCatat() { document.getElementById('catatStep1').classList.add('hidden'); document.getElementById('catatStep2').classList.add('hidden'); }
+    function openProfile() { document.getElementById('profileDrawer').classList.remove('hidden'); }
+    function closeProfile() { document.getElementById('profileDrawer').classList.add('hidden'); }
+    function openShareCard() { document.getElementById('shareModal').classList.remove('hidden'); }
+    function closeShareCard() { document.getElementById('shareModal').classList.add('hidden'); }
+    function updateSchoolName(v) { state.schoolName = v.trim() || 'MAN Tahfidz'; renderRoleContent(); }
+    function resetDemo() { localStorage.removeItem(STORAGE_KEY); state = JSON.parse(JSON.stringify(DEFAULT_STATE)); switchTab('beranda'); renderRoleContent(); showToast('Data demo dikembalikan ke awal'); }
+
+    let tt;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(tt);
+      tt = setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    renderRoleContent();
+  </script>
+</body>
+</html>
