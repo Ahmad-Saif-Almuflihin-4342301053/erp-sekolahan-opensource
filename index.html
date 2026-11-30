@@ -68,9 +68,9 @@
         <button onclick="switchTeacherMode('reguler')" id="dmodeBtn-reguler" class="py-1.5 rounded-full text-[#454745] font-medium cursor-pointer">Reguler</button>
       </div>
       <button onclick="openProfile()" class="w-full p-2 rounded-2xl hover:bg-[#F5F7F4] flex items-center gap-2.5 text-left transition cursor-pointer">
-        <div class="w-9 h-9 rounded-full bg-[#E8F5DC] text-[#163300] font-bold text-xs flex items-center justify-center shrink-0">AH</div>
+        <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="36" height="36" loading="lazy" class="w-9 h-9 rounded-full object-cover border border-[#163300]/15 shrink-0" />
         <div class="min-w-0 flex-1">
-          <div class="text-[12px] font-bold text-[#0E0F0C] truncate">Ust. Ahmad Hidayat</div>
+          <div class="text-[12px] font-bold text-[#0E0F0C] truncate">Ahmad Saif Almuflihin</div>
           <div class="text-[10px] text-[#6A6C6A] truncate">Pengaturan &amp; Profil</div>
         </div>
         <span class="text-[#6A6C6A] text-sm">›</span>
@@ -98,8 +98,8 @@
     <!-- Mobile Header (hidden on desktop lg+ because sidebar handles profile & school) -->
     <header class="lg:hidden flex items-center justify-between px-5 pt-3 pb-2 bg-white shrink-0">
       <button onclick="openProfile()" title="Menu profil & pengaturan"
-        class="relative w-10 h-10 rounded-full bg-[#E8F5DC] border border-[#163300]/10 flex items-center justify-center font-bold text-sm text-[#163300] hover:scale-105 transition cursor-pointer">
-        AH
+        class="relative w-10 h-10 rounded-full border border-[#163300]/15 hover:scale-105 transition cursor-pointer">
+        <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="40" height="40" class="w-full h-full rounded-full object-cover" />
         <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-[#9FE870] border-2 border-white"></span>
       </button>
       <span id="headerSchoolBadge" class="text-[12px] font-semibold text-[#6A6C6A] truncate max-w-[200px]">MAN Tahfidz</span>
@@ -146,8 +146,13 @@
               </svg>
               <div class="relative flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                  <div class="text-[12px] font-medium text-white/80 truncate">Ust. Ahmad Hidayat, M.Pd</div>
-                  <div id="heroRoleSub" class="text-[12px] font-semibold text-[#9FE870] mt-0.5 truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
+                  <div class="flex items-center gap-2.5">
+                    <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="38" height="38" class="w-9 h-9 rounded-full object-cover border border-[#9FE870]/50 shrink-0" />
+                    <div class="min-w-0">
+                      <div class="text-[13px] font-bold text-white truncate">Ahmad Saif Almuflihin</div>
+                      <div id="heroRoleSub" class="text-[11px] font-semibold text-[#9FE870] truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
+                    </div>
+                  </div>
                   <div class="flex items-baseline gap-4 mt-3">
                     <div>
                       <div id="heroScoreVal" class="text-[24px] lg:text-[28px] font-extrabold leading-none tabular-nums">88,3</div>
