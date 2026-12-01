@@ -137,116 +137,51 @@
           </button>
         </div>
 
-        <!-- HERO GRID (1 col mobile -> 12 col desktop) -->
-        <div class="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
-          <div class="space-y-4 lg:col-span-7">
-            <!-- HERO 1: KARTU KINERJA -->
-            <div id="heroBanner" class="relative overflow-hidden rounded-[22px] p-4 lg:p-5 text-white transition-all duration-300"
-              style="background: linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%);">
-              <svg class="absolute -right-7 -bottom-7 w-36 h-36 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#9FE870" stroke-width="2">
-                <rect x="18" y="18" width="64" height="64" rx="4"/>
-                <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/>
-                <circle cx="50" cy="50" r="22"/>
-              </svg>
-              <div class="relative flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2.5">
-                    <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="38" height="38" class="w-9 h-9 rounded-full object-cover border border-[#9FE870]/50 shrink-0" />
-                    <div class="min-w-0">
-                      <div class="text-[13px] font-bold text-white truncate">Ahmad Saif Almuflihin</div>
-                      <div id="heroRoleSub" class="text-[11px] font-semibold text-[#9FE870] truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
-                    </div>
-                  </div>
-                  <div class="flex items-baseline gap-4 mt-3">
-                    <div>
-                      <div id="heroScoreVal" class="text-[24px] lg:text-[28px] font-extrabold leading-none tabular-nums">88,3</div>
-                      <div class="text-[10px] text-white/70 mt-1">Skor KPI</div>
-                    </div>
-                    <div class="h-7 w-[1px] bg-white/15"></div>
-                    <div>
-                      <div id="heroSesiVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">34</div>
-                      <div class="text-[10px] text-white/70 mt-1">Sesi</div>
-                    </div>
-                    <div class="h-7 w-[1px] bg-white/15"></div>
-                    <div>
-                      <div id="heroAttendVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">94%</div>
-                      <div class="text-[10px] text-white/70 mt-1">Hadir</div>
-                    </div>
+        <!-- HERO GRID (1 col mobile: Kartu -> Pentagon -> Rincian | 12 col desktop: Kiri Kartu+Rincian, Kanan Pentagon) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start">
+          <!-- HERO 1: KARTU KINERJA -->
+          <div id="heroBanner" class="lg:col-span-7 lg:col-start-1 lg:row-start-1 relative overflow-hidden rounded-[22px] p-4 lg:p-5 text-white transition-all duration-300"
+            style="background: linear-gradient(135deg, #163300 0%, #244D08 60%, #1B3B05 100%);">
+            <svg class="absolute -right-7 -bottom-7 w-36 h-36 opacity-[0.09] pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="#9FE870" stroke-width="2">
+              <rect x="18" y="18" width="64" height="64" rx="4"/>
+              <rect x="18" y="18" width="64" height="64" rx="4" transform="rotate(45 50 50)"/>
+              <circle cx="50" cy="50" r="22"/>
+            </svg>
+            <div class="relative flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2.5">
+                  <img src="https://avatars.githubusercontent.com/u/273923643?v=4&s=96" alt="Ahmad Saif Almuflihin" width="38" height="38" class="w-9 h-9 rounded-full object-cover border border-[#9FE870]/50 shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-[13px] font-bold text-white truncate">Ahmad Saif Almuflihin</div>
+                    <div id="heroRoleSub" class="text-[11px] font-semibold text-[#9FE870] truncate">Guru Fiqih · Wali Kelas &amp; Musyrif</div>
                   </div>
                 </div>
-                <div class="flex flex-col items-center shrink-0">
-                  <div id="heroEmblemSvg" class="w-13 h-13 flex items-center justify-center"></div>
-                  <span id="heroGradeLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#9FE870] mt-1">Grade A · Unggul</span>
+                <div class="flex items-baseline gap-4 mt-3">
+                  <div>
+                    <div id="heroScoreVal" class="text-[24px] lg:text-[28px] font-extrabold leading-none tabular-nums">88,4</div>
+                    <div class="text-[10px] text-white/70 mt-1">Skor KPI</div>
+                  </div>
+                  <div class="h-7 w-[1px] bg-white/15"></div>
+                  <div>
+                    <div id="heroSesiVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">44</div>
+                    <div class="text-[10px] text-white/70 mt-1">Sesi</div>
+                  </div>
+                  <div class="h-7 w-[1px] bg-white/15"></div>
+                  <div>
+                    <div id="heroAttendVal" class="text-[17px] lg:text-[20px] font-bold leading-none tabular-nums">94%</div>
+                    <div class="text-[10px] text-white/70 mt-1">Hadir</div>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            <!-- COLLAPSIBLE DETAILS SECTION (hidden by default on mobile, cleanly visible on desktop lg:block!) -->
-            <div id="detailsSection" class="hidden lg:block space-y-3.5 pt-1">
-          <div class="grid grid-cols-3 bg-[#F2F4F2] p-1 rounded-full text-[12px] font-semibold">
-            <button onclick="switchDetailTab('metrics')" id="dtab-metrics" class="py-1.5 rounded-full bg-white text-[#163300] shadow-xs cursor-pointer">Statistik</button>
-            <button onclick="switchDetailTab('trend')" id="dtab-trend" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Tren Grade</button>
-            <button onclick="switchDetailTab('heatmap')" id="dtab-heatmap" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Konsistensi</button>
-          </div>
-
-          <div id="dview-metrics" class="space-y-3"></div>
-
-          <div id="dview-trend" class="hidden rounded-[18px] bg-white p-4 pl-card-shadow border border-[#ECEEEB] space-y-3">
-            <div class="rounded-[10px] bg-[#F5FAF0] px-3 py-1.5 flex items-center justify-between text-[11px]">
-              <span class="font-semibold text-[#163300]">30 Nov · Skor <span id="trendScoreTxt" class="tabular-nums">88,3</span></span>
-              <span id="trendDeltaTxt" class="font-bold text-[#2F6B00] tabular-nums">+2,1 vs Okt</span>
-            </div>
-            <div class="flex items-stretch gap-2">
-              <div class="flex flex-col justify-between text-[10px] font-bold py-1 w-11 shrink-0">
-                <span class="text-[#9A7400]">Grade S</span>
-                <span class="text-[#163300]">Grade A</span>
-                <span class="text-[#454745]">Grade B</span>
-                <span class="text-[#B44D00]">Grade C</span>
-              </div>
-              <div class="flex-1">
-                <svg viewBox="0 0 215 125" class="w-full h-[125px] overflow-visible">
-                  <line x1="0" y1="10" x2="210" y2="10" stroke="#ECEEEB" stroke-dasharray="3 3"/>
-                  <line x1="0" y1="44" x2="210" y2="44" stroke="#ECEEEB" stroke-dasharray="3 3"/>
-                  <line x1="0" y1="78" x2="210" y2="78" stroke="#ECEEEB" stroke-dasharray="3 3"/>
-                  <line x1="0" y1="112" x2="210" y2="112" stroke="#ECEEEB" stroke-dasharray="3 3"/>
-                  <path id="hokTrendLine" d="" fill="none" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                  <g id="hokTrendNodes"></g>
-                </svg>
-                <div class="flex justify-between text-[10px] text-[#6A6C6A] mt-1">
-                  <span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span>
-                </div>
+              <div class="flex flex-col items-center shrink-0">
+                <div id="heroEmblemSvg" class="w-13 h-13 flex items-center justify-center"></div>
+                <span id="heroGradeLabel" class="text-[10px] font-bold uppercase tracking-wider text-[#9FE870] mt-1">Grade A · Unggul</span>
               </div>
             </div>
           </div>
 
-          <!-- GitHub-style Contribution Heatmap for Teaching Consistency -->
-          <div id="dview-heatmap" class="hidden rounded-[18px] bg-white p-4 pl-card-shadow border border-[#ECEEEB] space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="text-[12px] font-bold text-[#0E0F0C]">Peta Konsistensi Mengajar (12 Pekan)</div>
-              <span class="text-[10px] text-[#6A6C6A]">Gaya GitHub</span>
-            </div>
-            <div id="heatmapGrid" class="grid grid-cols-12 gap-1"></div>
-            <div class="flex items-center justify-between text-[10px] text-[#6A6C6A] pt-1">
-              <span>Sep – Nov 2026</span>
-              <div class="flex items-center gap-1">
-                <span>Sepi</span>
-                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#ECEEEB]"></span>
-                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#CBEF9C]"></span>
-                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#8CD957]"></span>
-                <span class="w-2.5 h-2.5 rounded-[2px] bg-[#163300]"></span>
-                <span>Aktif</span>
-              </div>
-            </div>
-          </div>
-
-          <button onclick="toggleRevealDetails()" class="lg:hidden w-full py-2 text-[12px] font-semibold text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
-            Sembunyikan rincian ⌃
-          </button>
-        </div>
-          </div>
-
-          <!-- RIGHT COLUMN ON DESKTOP (5 cols): PENTAGON CARD -->
-          <div class="lg:col-span-5 space-y-4 order-first lg:order-last">
+          <!-- HERO 2: PENTAGON CARD (Mobile: urutan ke-2 | Desktop: kolom kanan) -->
+          <div class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2">
             <div class="rounded-[22px] bg-[#F8FAF7] lg:bg-white border border-[#E7ECE4] p-4 lg:p-5 pl-card-shadow space-y-2">
               <div class="flex items-center justify-between">
                 <div>
@@ -268,7 +203,7 @@
 
               <div class="rounded-[12px] bg-white lg:bg-[#F5FAF0] border border-[#E6ECE2] px-3 py-2 text-[11px] text-[#163300] flex items-center gap-2">
                 <span class="font-bold shrink-0">★</span>
-                <span id="triviaText">Bulan ini Anda sudah mengisi 28 jurnal kelas &amp; 16 sesi tahfidz.</span>
+                <span id="triviaText">84% murid tuntas KKM &amp; target juz · Supervisi kelas 88/100.</span>
               </div>
 
               <button onclick="toggleRevealDetails()" id="revealBtn"
@@ -277,6 +212,69 @@
                 <svg id="revealChevron" class="w-4 h-4 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg>
               </button>
             </div>
+          </div>
+
+          <!-- COLLAPSIBLE DETAILS SECTION (Mobile: tepat di bawah Pentagon & tombol Reveal | Desktop: kiri bawah Kartu) -->
+          <div id="detailsSection" class="hidden lg:block lg:col-span-7 lg:col-start-1 lg:row-start-2 space-y-3.5">
+            <div class="grid grid-cols-3 bg-[#F2F4F2] p-1 rounded-full text-[12px] font-semibold">
+              <button onclick="switchDetailTab('metrics')" id="dtab-metrics" class="py-1.5 rounded-full bg-white text-[#163300] shadow-xs cursor-pointer">Statistik</button>
+              <button onclick="switchDetailTab('trend')" id="dtab-trend" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Tren Grade</button>
+              <button onclick="switchDetailTab('heatmap')" id="dtab-heatmap" class="py-1.5 rounded-full text-[#6A6C6A] cursor-pointer">Konsistensi</button>
+            </div>
+
+            <div id="dview-metrics" class="space-y-3"></div>
+
+            <div id="dview-trend" class="hidden rounded-[18px] bg-white p-4 pl-card-shadow border border-[#ECEEEB] space-y-3">
+              <div class="rounded-[10px] bg-[#F5FAF0] px-3 py-1.5 flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-[#163300]">30 Nov · Skor <span id="trendScoreTxt" class="tabular-nums">88,4</span></span>
+                <span id="trendDeltaTxt" class="font-bold text-[#2F6B00] tabular-nums">+2,2 vs Okt</span>
+              </div>
+              <div class="flex items-stretch gap-2">
+                <div class="flex flex-col justify-between text-[10px] font-bold py-1 w-11 shrink-0">
+                  <span class="text-[#9A7400]">Grade S</span>
+                  <span class="text-[#163300]">Grade A</span>
+                  <span class="text-[#454745]">Grade B</span>
+                  <span class="text-[#B44D00]">Grade C</span>
+                </div>
+                <div class="flex-1">
+                  <svg viewBox="0 0 215 125" class="w-full h-[125px] overflow-visible">
+                    <line x1="0" y1="10" x2="210" y2="10" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="44" x2="210" y2="44" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="78" x2="210" y2="78" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                    <line x1="0" y1="112" x2="210" y2="112" stroke="#ECEEEB" stroke-dasharray="3 3"/>
+                    <path id="hokTrendLine" d="" fill="none" stroke="#C59B27" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <g id="hokTrendNodes"></g>
+                  </svg>
+                  <div class="flex justify-between text-[10px] text-[#6A6C6A] mt-1">
+                    <span>Jul</span><span>Agu</span><span>Sep</span><span>Okt</span><span>Nov</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- GitHub-style Contribution Heatmap for Teaching Consistency -->
+            <div id="dview-heatmap" class="hidden rounded-[18px] bg-white p-4 pl-card-shadow border border-[#ECEEEB] space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="text-[12px] font-bold text-[#0E0F0C]">Peta Konsistensi Mengajar (12 Pekan)</div>
+                <span class="text-[10px] text-[#6A6C6A]">Gaya GitHub</span>
+              </div>
+              <div id="heatmapGrid" class="grid grid-cols-12 gap-1"></div>
+              <div class="flex items-center justify-between text-[10px] text-[#6A6C6A] pt-1">
+                <span>Sep – Nov 2026</span>
+                <div class="flex items-center gap-1">
+                  <span>Sepi</span>
+                  <span class="w-2.5 h-2.5 rounded-[2px] bg-[#ECEEEB]"></span>
+                  <span class="w-2.5 h-2.5 rounded-[2px] bg-[#CBEF9C]"></span>
+                  <span class="w-2.5 h-2.5 rounded-[2px] bg-[#8CD957]"></span>
+                  <span class="w-2.5 h-2.5 rounded-[2px] bg-[#163300]"></span>
+                  <span>Aktif</span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="toggleRevealDetails()" class="lg:hidden w-full py-2 text-[12px] font-semibold text-[#6A6C6A] hover:text-[#163300] cursor-pointer">
+              Sembunyikan rincian ⌃
+            </button>
           </div>
         </div>
       </section>
